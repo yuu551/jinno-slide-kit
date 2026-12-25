@@ -29,4 +29,23 @@
 :root [stroke="#556166" i]:not(svg svg, svg svg *, [data-fixed-color], [data-fixed-color] *) { stroke: #675a70 }
 :root [stroke="#b9c2c4" i]:not(svg svg, svg svg *, [data-fixed-color], [data-fixed-color] *) { stroke: #c9bad3 }
 </style>
+
+<style id="jinno-black" data-jinno-palette="black">
+:root:has(#jinno-black:target) [fill="#293135" i]:not(svg svg, svg svg *, [data-fixed-color], [data-fixed-color] *) { fill: #ffffff }
+:root:has(#jinno-black:target) [fill="#556166" i]:not(svg svg, svg svg *, [data-fixed-color], [data-fixed-color] *) { fill: #b4b4b9 }
+:root:has(#jinno-black:target) [fill="#edf0f0" i]:not(svg svg, svg svg *, [data-fixed-color], [data-fixed-color] *) { fill: #1d2020 }
+:root:has(#jinno-black:target) [fill="white" i]:not(svg svg, svg svg *, [data-fixed-color], [data-fixed-color] *) { fill: #000000 }
+:root:has(#jinno-black:target) [stroke="#293135" i]:not(svg svg, svg svg *, [data-fixed-color], [data-fixed-color] *) { stroke: #ffffff }
+:root:has(#jinno-black:target) [stroke="#556166" i]:not(svg svg, svg svg *, [data-fixed-color], [data-fixed-color] *) { stroke: #b4b4b9 }
+:root:has(#jinno-black:target) [stroke="#b9c2c4" i]:not(svg svg, svg svg *, [data-fixed-color], [data-fixed-color] *) { stroke: #7c7c82 }
+:root:has(#jinno-black:target) { fill: #ffffff }
+</style>
+
+<style id="jinno-white" data-jinno-palette="white">
+:root:has(#jinno-white:target) [fill="#293135" i]:not(svg svg, svg svg *, [data-fixed-color], [data-fixed-color] *) { fill: #000000 }
+:root:has(#jinno-white:target) [fill="#556166" i]:not(svg svg, svg svg *, [data-fixed-color], [data-fixed-color] *) { fill: #5a5a5f }
+:root:has(#jinno-white:target) [stroke="#293135" i]:not(svg svg, svg svg *, [data-fixed-color], [data-fixed-color] *) { stroke: #000000 }
+:root:has(#jinno-white:target) [stroke="#556166" i]:not(svg svg, svg svg *, [data-fixed-color], [data-fixed-color] *) { stroke: #5a5a5f }
+:root:has(#jinno-white:target) [stroke="#b9c2c4" i]:not(svg svg, svg svg *, [data-fixed-color], [data-fixed-color] *) { stroke: #a0a0a5 }
+</style>
 </svg>

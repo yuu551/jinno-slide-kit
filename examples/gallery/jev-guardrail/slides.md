@@ -8,7 +8,7 @@ chapters: [はじめに, ガードレール, カスタムガードレール, Jev
 photos: [私=figs/photo-46e9289e.png]
 style: |
   section { --lead-scale: 1.08; }
-  section .caution { display: flex; align-items: center; gap: 24px; margin-top: 20px; padding: 18px 28px; font-size: 0.86em; line-height: 1.6; background: #f9efe7; border: 2px solid #c2703d; border-left-width: 12px; border-radius: 8px; }
+  section .caution { display: flex; align-items: center; gap: 24px; margin-top: 20px; padding: 18px 28px; font-size: 0.86em; line-height: 1.6; color: #1f2328; background: #f9efe7; border: 2px solid #c2703d; border-left-width: 12px; border-radius: 8px; }
   section .caution svg { flex: none; width: 52px; height: 52px; }
   section .caution strong { color: #c2703d; }
   section .caution .label { flex: none; font-weight: 700; color: #c2703d; font-size: 1.05em; }

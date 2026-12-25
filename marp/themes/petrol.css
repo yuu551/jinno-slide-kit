@@ -368,6 +368,12 @@ section:where(:not(.classic, .stage)).divider > footer .bc-current { color: var(
 section:where(:not(.classic, .stage)).divider > h1 { padding: 0 96px; font-size: 54px; line-height: 1.3; letter-spacing: .03em; }
 section:where(:not(.classic, .stage)).divider > h1::before { left: 96px; top: auto; bottom: -30px; width: 72px; height: 6px; }
 section:where(:not(.classic, .stage)).divider > p.lead { margin: 64px 96px 0; max-width: 860px; font-size: 27px; line-height: 1.7; color: var(--ink-2); }
+/* 章扉に画像を1枚置くと、右側にその章の主役として出る（jfig の icon_column） */
+section:where(:not(.classic, .stage)).divider > .blocks:has(> .image-block) { display: block; position: absolute; inset: 0; margin: 0; overflow: visible; pointer-events: none; }
+section:where(:not(.classic, .stage)).divider > .blocks > .image-block { position: absolute; right: 56px; top: 120px; width: 380px; height: 480px; }
+section:where(:not(.classic, .stage)).divider:has(> .blocks > .image-block) > :is(h1, p.lead) { max-width: 860px; }
+/* 表の中の線画は文字の高さにそろえる */
+section :is(td, th) img { display: inline-block; margin: 0 12px 0 0; vertical-align: -.42em; }
 
 /* 本の紹介：図だけを大きく */
 section:where(:not(.classic, .stage)).book > .blocks { margin-top: 18px; }
@@ -1009,3 +1015,29 @@ section.closing.back-cover a { color: inherit; text-decoration: underline; text-
 section:is(.cover.cover-talk, .closing.back-cover) > footer,
 section:is(.cover.cover-talk, .closing.back-cover)::after { display: none; }
 section img { color-scheme: only light; }
+
+/* ===== layout: talk。会場の後ろから読めるよう、タイトル・リード・章扉を大きくする。骨組みは指定なしと同じ ===== */
+section.talk:not(.cover, .closing, .divider) { --fs-title: 50px; --fs-lead: 34px; --fs-t: 30px; --pad-x: 64px; }
+section.talk:not(.cover, .closing, .divider) > h1 { line-height: 1.25; }
+section.talk:where(:not(.cover, .closing, .divider)) > h1::before { top: 40px; height: 42px; }
+section.talk:where(.hero) > h1 { padding-top: 20px; padding-bottom: 8px; }
+section.talk:where(.hero) > h1::before { top: 30px; }
+section.talk:not(.cover, .closing, .divider, .statement) > p.lead { margin-top: 12px; line-height: 1.5; font-feature-settings: "palt"; }
+section.talk.divider:not(.classic, .stage) > h1 { font-size: 72px; line-height: 1.3; }
+section.talk.divider:not(.classic, .stage) > p.lead { font-size: 34px; line-height: 1.55; }
+section.talk:not(.classic, .stage) .code-window { max-width: none; }
+section.talk:not(.classic, .stage) .code-window :is(pre, marp-pre) { padding: 26px 40px 30px; font-size: calc(33px * var(--component-scale)); line-height: 1.6; }
+
+/* layout: talk の表紙と裏表紙。右の面を置かず、題名を中央に大きく、その下に扱う部品の列（1080 × 128）を並べる */
+section.talk:is(.cover.cover-talk, .closing.back-cover) { align-items: center; padding: 40px 60px; text-align: center; }
+section.talk:is(.cover.cover-talk, .closing.back-cover)::before,
+section.talk:is(.cover.cover-talk, .closing.back-cover) > h1::before,
+section.talk:is(.cover.cover-talk, .closing.back-cover) .blocks > .kicker::after { display: none; }
+section.talk:is(.cover.cover-talk, .closing.back-cover) > h1 { font-size: 94px; line-height: 1.24; text-align: center; }
+section.talk:is(.cover.cover-talk, .closing.back-cover) .blocks > .kicker { position: static; order: -1; justify-content: center; margin: 0 0 14px; font-size: 22px; color: var(--jk-muted); }
+section.talk:is(.cover.cover-talk, .closing.back-cover) .kicker span { font-size: 22px; }
+section.talk.cover.cover-talk > p.lead, section.talk.cover.cover-talk .blocks > .sub, section.talk.closing.back-cover > p.lead,
+section.talk.closing.back-cover .blocks > p:not(.kicker, .who, .image-block) { position: static; order: 1; margin: 22px 0 0; font-size: 31px; line-height: 1.5; letter-spacing: .02em; text-align: center; color: var(--jk-ink); }
+section.talk:is(.cover.cover-talk, .closing.back-cover) > .blocks > .image-block { position: static; order: 2; flex: none; width: 1080px; height: 128px; margin: 36px 0 0; }
+section.talk:is(.cover.cover-talk, .closing.back-cover) .blocks > .who { position: static; order: 3; margin: 34px 0 0; font-size: 22px; text-align: center; }
+section.talk:is(.cover.cover-talk, .closing.back-cover) .who b { font-size: 29px; }

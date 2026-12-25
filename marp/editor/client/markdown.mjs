@@ -1,5 +1,6 @@
 // 画面上で編集したテキストを、元のMarkdownの行へ書き戻すための処理。
 // 行の対応は plugin.mjs の sourceMapPlugin が付ける data-line="開始-終了"（0始まり、終了は含まない）を使う。
+import { figureSource } from '../../plugin.mjs';
 
 // --- DOM → Markdown（インライン） ------------------------------------------------
 // mode: 'block' は <br> を改行へ、'line'（見出し・表のセル）は <br> のまま残す。
@@ -22,7 +23,7 @@ export function inlineMarkdown(node, mode = 'block') {
     else if (tag === 'em' || tag === 'i') { const s = inner(); out += s.trim() ? `*${s}*` : s; }
     else if (tag === 'code') out += '`' + n.textContent + '`';
     else if (tag === 'a') out += `[${inner()}](${n.getAttribute('href') || ''})`;
-    else if (tag === 'img') out += `![${n.getAttribute('alt') || ''}](${n.getAttribute('src') || ''})`;
+    else if (tag === 'img') out += `![${n.getAttribute('alt') || ''}](${figureSource(n.getAttribute('src') || '')})`;
     else if (tag === 'div' || tag === 'p') out += (out && !out.endsWith('\n') ? (mode === 'block' ? '\n' : '<br>') : '') + inner();
     else if (tag === 'svg') continue;
     else out += inner();

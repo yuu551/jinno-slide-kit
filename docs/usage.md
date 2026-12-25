@@ -8,6 +8,8 @@
 | --- | --- |
 | 雛形を選ぶ | `pnpm slides templates` で一覧を表示。`talk` は読書メモの6枚。`update` は夜間集計の再実行を紹介する8枚。 |
 | SVG単体も紫にして配る | `uv run scripts/paper-edition.py examples/gallery/jev-guardrail/slides.md ~/Slides/jev-paper` で、参照中の図の色を紫に固定した原稿一式を新しいフォルダーに書き出す。 |
+| テーマを選ぶ | `--theme` か原稿の `theme:` に `petrol`（青緑）・`paper`（紫）・`black`（黒地に白）・`white`（白地に黒）を書く。図の色も一緒に変わる。前に作った資料の図は `uv run marp/scripts/figure_palette.py ~/Slides/my-webinar/figs` で一度だけ色を足す。 |
+| 登壇用に文字を大きくする | 原稿の先頭に `layout: talk` を書く。タイトル・リード・表・章扉が大きくなる。4つのテーマすべてで使える。見本は作例の [Strandsの登壇](../examples/gallery/strands-ecosystem/slides.md)。 |
 | 自分の題名で作る | `pnpm slides new ~/Slides/my-webinar --template webinar --title "雨音の編集入門"` |
 | エディターで開く | `pnpm slides split ~/Slides/my-webinar/slides.md` で、左に Markdown・右にスライドを並べて開く。`pnpm slides edit` ならスライドだけの画面で開く。 |
 | 図を直す | エディターで図をダブルクリックして文字や形を編集。Python で描き直すときは資料の `figs/src/make_figs.py` を編集し、`pnpm slides figs ~/Slides/my-webinar/slides.md` を実行。再生成すると SVG を上書きします。 |
@@ -45,6 +47,8 @@ Run these commands from the kit directory. Python scripts run with uv. On macOS,
 | --- | --- |
 | Choose a template | Run `pnpm slides templates`. The `talk` template has six slides about reading notes, and `update` has eight about retrying a failed job. |
 | Share standalone violet SVGs | Run `uv run scripts/paper-edition.py examples/gallery/jev-guardrail/slides.md ~/Slides/jev-paper` to create an editable Paper edition whose SVGs use fixed violet paint. |
+| Choose a theme | Set `--theme` or `theme:` to `petrol`, `paper` (violet), `black` (white on black), or `white` (black on white). Figures follow the theme. For figures made with an earlier version, run `uv run marp/scripts/figure_palette.py ~/Slides/my-webinar/figs` once. |
+| Enlarge text for a talk | Add `layout: talk` to the front matter. Titles, leads, tables, and chapter pages get bigger in all four themes. See the [Strands talk](../examples/gallery/strands-ecosystem/slides.md) for an example. |
 | Set the title when creating a deck | `pnpm slides new ~/Slides/my-webinar --template webinar --title "Editing a rain recording"` |
 | Open a deck in the editor | Run `pnpm slides split ~/Slides/my-webinar/slides.md` to open the Markdown on the left and the slides on the right. `pnpm slides edit` opens the slide view instead. |
 | Edit a diagram | Double-click the figure in the editor to edit its text and shapes. To redraw it with Python, edit the deck’s `figs/src/make_figs.py` and run `pnpm slides figs ~/Slides/my-webinar/slides.md`. Regenerating overwrites the SVGs. |

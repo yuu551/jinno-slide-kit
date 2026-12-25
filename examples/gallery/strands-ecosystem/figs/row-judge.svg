@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="480" viewBox="0 0 380 480" role="img"><g transform="translate(4 85.33333333333333) scale(1.435897435897436)" fill="none" stroke="#232f3e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="10" width="58" height="63" rx="5"/><path d="M28 4H50V16H28ZM21 32L27 38L37 27M46 33H58M21 54L27 60L37 49M46 55H58"/></g><text x="150" y="154.33333333333331" fill="#232f3e" font-family="Noto Sans JP, Hiragino Sans, sans-serif" font-size="38" font-weight="700" text-anchor="start" xml:space="preserve">Evals</text><g transform="translate(4 282.66666666666663) scale(1.435897435897436)" fill="none" stroke="#232f3e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="39" r="8"/><path d="M22 39H34M34 39C46 39 44 15 56 15M34 39C46 39 44 63 56 63"/><circle cx="64" cy="15" r="8" fill="#2e8b6f"/><circle cx="64" cy="63" r="8"/></g><text x="150" y="351.66666666666663" fill="#232f3e" font-family="Noto Sans JP, Hiragino Sans, sans-serif" font-size="38" font-weight="700" text-anchor="start" xml:space="preserve">Decider</text>
+<style data-jinno-palette="dark" media="(prefers-color-scheme: dark)">
+:root [fill="#232f3e" i]:not(svg svg, svg svg *, [data-fixed-color], [data-fixed-color] *) { fill: #342a3c }
+:root [stroke="#232f3e" i]:not(svg svg, svg svg *, [data-fixed-color], [data-fixed-color] *) { stroke: #342a3c }
+</style>
+
+<style id="jinno-black" data-jinno-palette="black">
+:root:has(#jinno-black:target) [fill="#232f3e" i]:not(svg svg, svg svg *, [data-fixed-color], [data-fixed-color] *) { fill: #ffffff }
+:root:has(#jinno-black:target) [fill="#2e8b6f" i]:not(svg svg, svg svg *, [data-fixed-color], [data-fixed-color] *) { fill: #7cc9ac }
+:root:has(#jinno-black:target) [stroke="#232f3e" i]:not(svg svg, svg svg *, [data-fixed-color], [data-fixed-color] *) { stroke: #ffffff }
+:root:has(#jinno-black:target) { fill: #ffffff }
+</style>
+
+<style id="jinno-white" data-jinno-palette="white">
+:root:has(#jinno-white:target) [fill="#232f3e" i]:not(svg svg, svg svg *, [data-fixed-color], [data-fixed-color] *) { fill: #000000 }
+:root:has(#jinno-white:target) [stroke="#232f3e" i]:not(svg svg, svg svg *, [data-fixed-color], [data-fixed-color] *) { stroke: #000000 }
+</style>
+</svg>

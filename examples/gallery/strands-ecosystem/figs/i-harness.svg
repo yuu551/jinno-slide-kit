@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" role="img"><g transform="translate(3 3) scale(0.525)" fill="none" stroke="#2e8b6f" stroke-width="3.4"><path d="M40 16 V5"/><circle cx="40" cy="4" r="3"/><rect x="12" y="16" width="56" height="42" rx="12"/><circle cx="29" cy="36" r="4" fill="#2e8b6f"/><circle cx="51" cy="36" r="4" fill="#2e8b6f"/><path d="M31 48 H49"/><path d="M22 58 V76 H58 V58"/></g>
+<style id="jinno-black" data-jinno-palette="black">
+:root:has(#jinno-black:target) [fill="#2e8b6f" i]:not(svg svg, svg svg *, [data-fixed-color], [data-fixed-color] *) { fill: #7cc9ac }
+:root:has(#jinno-black:target) [stroke="#2e8b6f" i]:not(svg svg, svg svg *, [data-fixed-color], [data-fixed-color] *) { stroke: #7cc9ac }
+:root:has(#jinno-black:target) { fill: #ffffff }
+</style>
+</svg>

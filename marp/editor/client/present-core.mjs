@@ -4,7 +4,7 @@
 //   createSync() … BroadcastChannel で開いている画面どうしのページ・黒画面を合わせる
 //   bindKeys()   … PowerPoint / Keynote に合わせたキー操作（数字＋Enter のジャンプ込み）
 import { Marp } from '@marp-team/marp-core';
-import jinnoPlugin from '../../plugin.mjs';
+import jinnoPlugin, { versionedSource } from '../../plugin.mjs';
 import { guardIME } from './ime.mjs';
 import { deckInfo, loadDeck as loadDeckText, subscribeEvents, openPresentWindow, openPresenterWindow, inTauri, presentationFullscreen } from './backend.mjs';
 guardIME(); // 日本語の変換を確定する Enter を、アプリの操作として受け取らない
@@ -47,7 +47,7 @@ export async function loadDeck() {
     tpl.innerHTML = html;
     if (deck.figVersion) for (const img of tpl.content.querySelectorAll('img[src]')) {
       const s = img.getAttribute('src');
-      if (!/^(data:|https?:)/.test(s)) img.setAttribute('src', `${s}${s.includes('?') ? '&' : '?'}v=${deck.figVersion}`);
+      if (!/^(data:|https?:)/.test(s)) img.setAttribute('src', versionedSource(s, deck.figVersion));
     }
     deck.sections = [...tpl.content.querySelectorAll('div.marpit > section')].map((s) => s.outerHTML);
     deck.notes = deck.sections.map((_, i) => (comments?.[i] || []).map((c) => c.trim()).filter(Boolean).join('\n\n'));
@@ -174,24 +174,25 @@ export function createSync(role, { getState, apply }) {
   if (explicit) post('state', getState());
   addEventListener('pagehide', () => post('bye'));
   return {
-    broadcast: () => post('state', getState()),
+    broadcast: (pageTurn) => post('state', { ...getState(), pageTurn }),
     peers, onPeers: (f) => peerSubs.add(f),
     has: (r) => [...peers.values()].includes(r),
   };
 }
 
 // --- ページ操作（両画面で共通） ---------------------------------------------------------
-export function createNav(deck, { render, role }) {
+export function createNav(deck, { render, role, onPageTurn }) {
   const nav = {
     index: Math.max(0, Math.min((Number(location.hash.slice(1)) || 1) - 1, deck.sections.length - 1)),
     blank: '',
     get count() { return deck.sections.length; },
   };
   let sync;
-  const update = (broadcast) => {
+  const update = (broadcast, pageTurn = false) => {
     history.replaceState(null, "", `${location.pathname}${location.search}#${nav.index + 1}`);
     render();
-    if (broadcast) sync?.broadcast();
+    if (pageTurn) onPageTurn?.();
+    if (broadcast) sync?.broadcast(pageTurn);
     for (const f of nav._subs) f();
   };
   nav._subs = new Set();
@@ -199,8 +200,9 @@ export function createNav(deck, { render, role }) {
   nav.go = (i, { broadcast = true } = {}) => {
     const n = Math.max(0, Math.min(i, nav.count - 1));
     if (n === nav.index && !nav.blank) return;
+    const pageTurn = n !== nav.index;
     nav.index = n; nav.blank = '';
-    update(broadcast);
+    update(broadcast, pageTurn);
   };
   // 黒・白画面のときは、送りキーで元へ戻すだけ（PowerPoint と同じ）
   nav.next = () => (nav.blank ? nav.setBlank('') : nav.go(nav.index + 1));
@@ -215,8 +217,9 @@ export function createNav(deck, { render, role }) {
     apply: (m) => {
       const n = Math.max(0, Math.min(m.index, nav.count - 1));
       if (n === nav.index && (m.blank || '') === nav.blank) return;
+      // 窓を開いた時の初期同期や黒・白画面の切り替えでは計測しない。
       nav.index = n; nav.blank = m.blank || '';
-      update(false);
+      update(false, m.pageTurn);
     },
   });
   nav.sync = sync;

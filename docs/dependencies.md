@@ -52,7 +52,7 @@ macOS アプリのビルドには `rust-toolchain.toml` で指定した Rust を
 | [objc2-web-kit](https://crates.io/crates/objc2-web-kit/0.3.2) | 0.3.2 | Zlib OR Apache-2.0 OR MIT |
 | [regex](https://crates.io/crates/regex/1.13.2) | 1.13.2 | MIT OR Apache-2.0 |
 | [serde](https://crates.io/crates/serde/1.0.229) | 1.0.229 | MIT OR Apache-2.0 |
-| [serde_json](https://crates.io/crates/serde_json/1.0.154) | 1.0.154 | MIT OR Apache-2.0 |
+| [serde_json](https://crates.io/crates/serde_json/1.0.157) | 1.0.157 | MIT OR Apache-2.0 |
 | [sha2](https://crates.io/crates/sha2/0.11.2) | 0.11.2 | MIT OR Apache-2.0 |
 | [tauri](https://crates.io/crates/tauri/2.12.7) | 2.12.7 | Apache-2.0 OR MIT |
 | [tauri-build](https://crates.io/crates/tauri-build/2.7.6) | 2.7.6 | Apache-2.0 OR MIT |

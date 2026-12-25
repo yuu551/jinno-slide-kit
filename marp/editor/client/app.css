@@ -31,7 +31,8 @@ html, body { margin: 0; height: 100%; background: var(--mj-bg); color: var(--mj-
 #file-menu button { width: 100%; text-align: left; }
 .mj-file { min-width: 0; flex: 0 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--mj-muted); }
 #toolbar > * { flex-shrink: 0; }
-#toolbar > .mj-file { flex-shrink: 1; }
+#toolbar > .mj-file-wrap { flex-shrink: 1; min-width: 0; }
+.mj-file-wrap .mj-file { display: block; }
 .mj-status { color: var(--mj-muted); font-size: 12px; white-space: nowrap; }
 .mj-status.is-dirty { color: var(--mj-amber); }
 .mj-status.is-dirty::before { content: "● "; }
@@ -134,6 +135,9 @@ html, body { margin: 0; height: 100%; background: var(--mj-bg); color: var(--mj-
 .mj-shape-status { color: var(--mj-amber); font-size: 12px; }
 
 /* 発表モードの入口（present-launch.mjs） */
+.mj-limit { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; white-space: nowrap; }
+#time-limit { box-sizing: border-box; width: 58px; height: 28px; padding: 0 5px; border: 1px solid #dcdcdc; border-radius: 6px; color: var(--mj-ink); font: inherit; font-variant-numeric: tabular-nums; text-align: right; }
+#time-limit:invalid { border-color: var(--mj-red); }
 #toolbar #btn-present { color: var(--mj-accent); border-color: #b8cfd7; }
 #toolbar #btn-present:hover { background: #eef4f6; }
 

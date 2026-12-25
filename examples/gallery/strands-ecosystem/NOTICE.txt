@@ -1,0 +1,9 @@
+Logos in this presentation
+
+The Strands Agents, Claude, and GitHub logos identify the products discussed in
+the slides. They are trademarks of their respective owners and are not covered
+by this repository's license. Their use here does not imply endorsement.
+
+The other line icons were drawn for this kit and are not official product logos.
+
+The speaker's portrait is not covered by this repository's license either.

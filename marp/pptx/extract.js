@@ -419,6 +419,7 @@
   const isSvgUrl = (u) => /^data:image\/svg\+xml/.test(u) || /\.svg(\?|#|$)/i.test(u);
   async function readText(url) {
     if (url.startsWith('data:')) {
+      url = url.replace(/#jinno-(?:black|white)$/, '');
       const comma = url.indexOf(',');
       const meta = url.slice(5, comma), data = url.slice(comma + 1);
       return /;base64/.test(meta) ? new TextDecoder().decode(Uint8Array.from(atob(data), (c) => c.charCodeAt(0))) : decodeURIComponent(data);
@@ -1309,7 +1310,7 @@
     const pl = objectFit(cs, nat, w, h);
     const radii = radiiOf(cs, w, h);
     if (isSvgUrl(src)) {
-      await svgFromUrl(src, m.multiply(new DOMMatrix([1, 0, 0, 1, pl.x, pl.y])), pl.w, pl.h, { alpha, figureScheme: cs.colorScheme.includes('dark') ? 'dark' : 'light', override: filterOverride(cs.filter), clip: { x: 0, y: 0, w, h }, name: (img.getAttribute('src') || '').split('/').pop() });
+      await svgFromUrl(src, m.multiply(new DOMMatrix([1, 0, 0, 1, pl.x, pl.y])), pl.w, pl.h, { alpha, figureScheme: src.match(/#jinno-(black|white)$/)?.[1] || (cs.colorScheme.includes('dark') ? 'dark' : 'light'), override: filterOverride(cs.filter), clip: { x: 0, y: 0, w, h }, name: (img.getAttribute('src') || '').split('/').pop().replace(/#jinno-(?:black|white)$/, '') });
       return;
     }
     const cx0 = Math.max(pl.x, 0), cy0 = Math.max(pl.y, 0), cx1 = Math.min(pl.x + pl.w, w), cy1 = Math.min(pl.y + pl.h, h);
@@ -1352,7 +1353,7 @@
       if (style.dataset.jinnoPalette !== opts.figureScheme) { style.remove(); continue; }
       svg.setAttribute('data-pptx-figure', pre);
       style.removeAttribute('media');
-      style.textContent = style.textContent.replaceAll(':root', `svg[data-pptx-figure="${pre}"]`);
+      style.textContent = style.textContent.replace(/:root(?::has\(#jinno-(?:black|white):target\))?/g, `svg[data-pptx-figure="${pre}"]`);
     }
     for (const e of svg.querySelectorAll('[id]')) e.id = pre + e.id;
     for (const e of [svg, ...svg.querySelectorAll('*')]) {

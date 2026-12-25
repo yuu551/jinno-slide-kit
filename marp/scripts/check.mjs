@@ -26,6 +26,7 @@
 //   title-duplicate  同じタイトルのページが複数ある                                  info
 //   figure-no-lead   図が主役なのにリード文がない（図を読む理由がない）               info
 //   figure-orphan    figs/ にあるが、どのページからも使われていない図                  info
+import { figureSource } from '../plugin.mjs';
 import { checkLayout, measureSvg, checkWriting, svgFindings, inkBox } from '../shared/deck-check.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -57,7 +58,9 @@ const issues = await page.evaluate(checkLayout, { range });
 
 // SVG内の文字
 const svgIssues = [];
-const figs = [...new Set(await page.evaluate(() => [...document.querySelectorAll('section img')].map((i) => i.getAttribute('src')).filter((s) => s.endsWith('.svg'))))];
+// 白黒のテーマが図のURLに付ける #jinno-… は、ファイルの名前で比べるときに外す
+const imagesByPage = (await page.evaluate(() => [...document.querySelectorAll('section[id]')].map((s) => [...s.querySelectorAll('img')].map((i) => i.getAttribute('src'))))).map((list) => list.map(figureSource));
+const figs = [...new Set(imagesByPage.flat().filter((s) => s.endsWith('.svg')))];
 const svgPage = await browser.newPage();
 const inks = new Map();   // 図の中で実際に描いた範囲（背景の矩形を除く）
 for (const src of figs) {
@@ -69,7 +72,7 @@ for (const src of figs) {
   await svgPage.setViewportSize({ width: Math.ceil(vb[2]), height: Math.ceil(vb[3]) });
   await svgPage.setContent(`<style>body{margin:0}body>svg{display:block;width:100vw;height:100vh}</style>${svg}`);
   const r = await svgPage.evaluate(measureSvg);
-  const pages = await page.evaluate((src) => [...document.querySelectorAll('section[id]')].map((s, i) => (s.querySelector(`img[src="${src}"]`) ? i + 1 : 0)).filter(Boolean), src);
+  const pages = imagesByPage.map((list, i) => (list.includes(src) ? i + 1 : 0)).filter(Boolean);
   svgIssues.push(...svgFindings(r, src, pages));
   inks.set(src, { vb, box: await svgPage.evaluate(inkBox) });
 }
@@ -80,10 +83,11 @@ const placed = await page.evaluate(() => [...document.querySelectorAll('section[
   if (/\b(cover|closing|divider)\b/.test(sec.className)) return [];
   const s = sec.getBoundingClientRect();
   const k = 1280 / s.width;
-  return [...sec.querySelectorAll('img')].filter((im) => /\.svg$/.test(im.getAttribute('src') || ''))
+  return [...sec.querySelectorAll('img')].filter((im) => !im.closest('td, th') && /\.svg(?:#jinno-\w+)?$/.test(im.getAttribute('src') || ''))
     .map((im) => { const b = im.getBoundingClientRect(); return { page: i + 1, src: im.getAttribute('src'), y: (b.top - s.top) * k, w: b.width * k }; });
 }));
 for (const p of placed) {
+  p.src = figureSource(p.src);
   const ink = inks.get(p.src);
   if (!ink?.box) continue;
   const scale = p.w / ink.vb[2];
@@ -95,8 +99,7 @@ for (const p of placed) {
 // 資料全体の整合
 const phrases = JSON.parse(await fs.readFile(new URL('./phrases.json', import.meta.url), 'utf8'));
 const deckIssues = await page.evaluate(checkWriting, phrases);
-const allImages = await page.evaluate(() => [...document.querySelectorAll('section img')].map((i) => i.getAttribute('src')));
-const used = new Set(allImages.map((f) => path.resolve(path.dirname(input), f)));
+const used = new Set(imagesByPage.flat().map((f) => path.resolve(path.dirname(input), f)));
 const figDir = path.join(path.dirname(input), 'figs');
 const orphan = [];
 try { for (const f of await fs.readdir(figDir)) if (/\.(svg|png|jpe?g|webp)$/i.test(f) && !used.has(path.join(figDir, f))) orphan.push({ page: 0, type: 'figure-orphan', level: 'info', msg: `使われていない図: figs/${f}` }); } catch {}

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // 神野スライド（Marp）の入口。
-//   slides new <dir> [--template 型] [--title タイトル] [--author 名前] [--theme petrol|paper] [--accent 色]
+//   slides new <dir> [--template 型] [--title タイトル] [--author 名前] [--theme petrol|paper|black|white] [--accent 色]
 //                                                                   雛形から新しい資料を作る（型は slides templates で一覧）
 //                                                                   表紙と裏表紙の名前は --author、なければ git の user.name
 //   slides figs <slides.md>                                         figs/src/make_figs.py で図を作り直して検査する（jfig を import できる）
