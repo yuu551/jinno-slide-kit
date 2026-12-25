@@ -29,6 +29,8 @@ The copied text includes the page and line number of each note, so when you past
 
 Click 発表 (Present) at the top right of the editor to open the audience and presenter windows. The presenter window shows your notes, the next slide, and the elapsed time while you talk!
 
+Enter the length of your talk in 制限時間 (Time limit) beside 発表 (Present). You can set 1–600 minutes. Click 開始 (Start) or change slides to start the countdown. Only the presenter sees the remaining time and, once the limit passes, overtime in red. You can change the limit during your talk or clear the field to turn it off.
+
 ![Clicking 発表 (Present) in the editor fills the screen with the slide, then clicking 次へ (Next) in the presenter window updates the current slide, the notes, and the next slide while the elapsed and remaining time count on](docs/images/present.gif)
 
 ### Export to PowerPoint too

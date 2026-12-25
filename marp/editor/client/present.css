@@ -114,9 +114,15 @@ body.pv-present.is-idle, body.pv-present.is-idle #stage, body.pv-present.is-idle
 #remain-box[data-level="over"] .pr-big { color: var(--pr-over); }
 #remain-box[data-level="over"] .pr-label { color: var(--pr-over); }
 .pr-target { color: var(--pr-muted); font-size: 12px; display: flex; align-items: center; gap: 6px; }
-#target { width: 52px; height: 28px; box-sizing: border-box; padding: 0 6px; border: 1px solid var(--pr-line); border-radius: 6px; background: var(--pr-bg); color: var(--pr-ink); font: 500 14px/1 var(--pv-font); text-align: right; }
+#target { width: 62px; height: 28px; box-sizing: border-box; padding: 0 6px; border: 1px solid var(--pr-line); border-radius: 6px; background: var(--pr-bg); color: var(--pr-ink); font: 500 14px/1 var(--pv-font); text-align: right; }
 #target:focus { outline: none; border-color: var(--pr-accent); }
+#target:invalid { border-color: var(--pr-over); }
 .pr-clock .pr-big { min-width: 2.6em; }
+@media (max-width: 1120px) {
+  .pr-head, .pr-meter { gap: 8px; padding-inline: 8px; }
+  .pr-big { font-size: 26px; }
+  .pr-conn { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
 
 /* 中：現在（大）｜次・ノート */
 .pr-main { display: grid; grid-template-columns: minmax(0, 1.72fr) minmax(340px, 1fr); gap: 16px; padding: 14px 18px; min-height: 0; }

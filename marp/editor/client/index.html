@@ -69,6 +69,9 @@
       <label class="mj-check"><input type="checkbox" id="autosave"> 自動保存</label>
     </span>
   </span>
+  <label class="mj-limit" title="発表全体の制限時間（1〜600分、空欄で解除）">
+    制限時間 <input id="time-limit" type="number" min="1" max="600" step="1" inputmode="numeric" placeholder="なし" disabled> 分
+  </label>
   <button type="button" id="btn-present" class="mj-primary" title="今のページから発表（⌘⏎）">▶ 発表</button>
   <button type="button" id="btn-save" class="mj-primary" title="保存（⌘S）">保存</button>
   <button type="button" id="btn-right" class="mj-icon-btn" title="右のサイドバーを閉じる（⌘⌥\）"></button>

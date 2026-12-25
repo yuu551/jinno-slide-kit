@@ -1,3 +1,4 @@
+import { bindTimeLimit } from './time-limit.mjs';
 import { openSettings } from '../../shared/app-settings.mjs';
 import { settings } from '../../shared/settings.mjs';
 // Typora風のMarpエディター（ブラウザ側）。
@@ -120,6 +121,7 @@ function updateHistoryButtons() {
 let marp;
 async function setupMarp() {
   const info = await deckInfo();
+  bindTimeLimit($('#time-limit'), info.name);
   state.debug = info.debug;
   lastExport = info.exports?.[0] || null;
   $('#export-menu [data-x="reveal"]').disabled = !lastExport;

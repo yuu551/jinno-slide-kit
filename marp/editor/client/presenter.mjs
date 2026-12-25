@@ -1,3 +1,4 @@
+import { bindTimeLimit } from './time-limit.mjs';
 import { settings } from '../../shared/settings.mjs';
 // 発表者画面（/presenter）。現在・次のスライド、ノート、経過時間・残り時間・現在時刻。
 // ページ送りは発表画面と BroadcastChannel で同期する（どちらで操作しても同じページになる）。
@@ -38,11 +39,8 @@ export async function startPresenter(deck) {
   $('#t-toggle').addEventListener('click', () => (timer.running ? pauseTimer() : startTimer()));
   $('#t-reset').addEventListener('click', resetTimer);
 
-  const target = $('#target');
-  const guess = deck.name.match(/(\d+)\s*min/i)?.[1] || '';
-  target.value = settings.getItem(key('target')) ?? guess;
-  target.addEventListener('input', () => { settings.setItem(key('target'), target.value); tick(); });
-  target.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === 'Escape') target.blur(); });
+  let goal = 0;
+  bindTimeLimit($('#target'), deck.name, (ms) => { goal = ms; tick(); });
 
   function tick() {
     const ms = elapsed();
@@ -50,12 +48,11 @@ export async function startPresenter(deck) {
     $('#t-toggle').textContent = timer.running ? '一時停止' : ms ? '再開' : '開始';
     $('#t-toggle').classList.toggle('is-running', timer.running);
     $('#timer-box').classList.toggle('is-paused', !timer.running && ms > 0);
-    const goal = Number(target.value) * 60000;
     const rem = $('#remaining');
     const box = $('#remain-box');
     if (goal > 0) {
       const left = goal - ms;
-      rem.textContent = left >= 0 ? fmt(left) : `+${fmt(left)}`;
+      rem.textContent = left >= 0 ? fmt(Math.ceil(left / 1000) * 1000) : `+${fmt(left)}`;
       box.dataset.level = left < 0 ? 'over' : left <= Math.min(5 * 60000, goal * 0.15) ? 'warn' : '';
       $('#remain-label').textContent = left >= 0 ? '残り' : '超過';
       $('#prog-time').style.width = `${Math.min(100, (ms / goal) * 100)}%`;
@@ -73,6 +70,8 @@ export async function startPresenter(deck) {
   // --- ページ ----------------------------------------------------------------------
   const nav = createNav(deck, {
     role: 'presenter',
+    // どちらの画面から送っても、最初のページ移動で計測を始める。
+    onPageTurn: () => { if (!timer.running && !timer.startedAt) startTimer(); },
     render: () => {
       const i = nav.index, n = nav.count;
       current.show(i);
@@ -95,11 +94,6 @@ export async function startPresenter(deck) {
       $('#white').classList.toggle('is-on', nav.blank === 'white');
     },
   });
-  // 最初にページを送ったらタイマーを始める（開始ボタンでも始められる）
-  const autoStart = (fn) => () => { const before = nav.index; fn(); if (nav.index !== before && !timer.running && !elapsed()) startTimer(); };
-  const goNext = autoStart(nav.next), goPrev = autoStart(nav.prev);
-  const autoStartGo = (i) => autoStart(() => nav.go(i))();
-
   // --- 発表画面とのつながり ------------------------------------------------------------
   const conn = () => {
     const on = nav.sync.has('present');
@@ -147,7 +141,7 @@ export async function startPresenter(deck) {
     setFocus(nav.index);
     tiles[focus]?.scrollIntoView({ block: 'center' });
   };
-  const pick = (i) => { toggleGrid(false); autoStartGo(i); };
+  const pick = (i) => { toggleGrid(false); nav.go(i); };
   const cols = () => getComputedStyle(gridBody).gridTemplateColumns.split(' ').length;
   // 一覧を開いている間は、矢印キーで選び、Enter で飛ぶ（ページ送りのキーより先に受ける）
   document.addEventListener('keydown', (e) => {
@@ -164,16 +158,16 @@ export async function startPresenter(deck) {
 
   const openOther = () => openPresent(nav.index);
   const print = () => printDeck(deck);
-  bindKeys({ next: goNext, prev: goPrev, go: autoStartGo, first: nav.first, last: nav.last, toggleBlank: nav.toggleBlank }, {
+  bindKeys(nav, {
     fullscreen: toggleFullscreen, other: openOther, print, help: () => toggleHelp(), grid: () => toggleGrid(),
     escape: () => { if (!help.hidden) toggleHelp(false); else exitFullscreen(); },
   }, {
     onBuffer: (b) => { const el = $('#jump'); el.hidden = !b; el.textContent = b ? `${b} ↵` : ''; },
   });
-  $('#prev').addEventListener('click', goPrev);
-  $('#next-btn').addEventListener('click', goNext);
-  $('#current').addEventListener('click', (e) => { if (!e.target.closest('a[href]')) goNext(); });
-  $('#next').addEventListener('click', goNext);
+  $('#prev').addEventListener('click', nav.prev);
+  $('#next-btn').addEventListener('click', nav.next);
+  $('#current').addEventListener('click', (e) => { if (!e.target.closest('a[href]')) nav.next(); });
+  $('#next').addEventListener('click', nav.next);
   $('#black').addEventListener('click', () => nav.toggleBlank('black'));
   $('#white').addEventListener('click', () => nav.toggleBlank('white'));
   $('#open-present').addEventListener('click', openOther);
@@ -183,7 +177,6 @@ export async function startPresenter(deck) {
   help.addEventListener('click', () => toggleHelp(false));
 
   keepAwake();
-  tick();
   nav.render();
   await Promise.all([current.show(nav.index), nav.index + 1 < nav.count ? next.show(nav.index + 1) : null]);
   document.body.classList.add('is-ready');

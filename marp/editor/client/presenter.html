@@ -24,7 +24,7 @@
   <div id="remain-box" class="pr-meter">
     <span id="remain-label" class="pr-label">残り</span>
     <span id="remaining" class="pr-big">--:--</span>
-    <label class="pr-target">目標 <input id="target" type="number" min="1" max="600" step="1" inputmode="numeric" placeholder="—"> 分</label>
+    <label class="pr-target" title="発表全体の制限時間（1〜600分、空欄で解除）">制限時間 <input id="target" type="number" min="1" max="600" step="1" inputmode="numeric" placeholder="なし"> 分</label>
   </div>
   <div class="pr-meter pr-clock">
     <span class="pr-label">現在時刻</span>
@@ -56,7 +56,7 @@
 <footer class="pr-foot">
   <button type="button" id="prev" class="pr-btn pr-nav" title="前へ（←）">‹ 前へ</button>
   <button type="button" id="next-btn" class="pr-btn pr-nav pr-primary" title="次へ（→）">次へ ›</button>
-  <div class="pr-progress" title="上：ページの進み　下：時間の進み（目標に対して）">
+  <div class="pr-progress" title="上：ページの進み　下：時間の進み（制限時間に対して）">
     <span class="pr-bar"><i id="prog-page"></i></span>
     <span class="pr-bar pr-bar-time"><i id="prog-time"></i></span>
   </div>

@@ -115,8 +115,7 @@ async function runDeck(src, port) {
       await present.mouse.move(900, 500);
       await present.mouse.move(960, 540);
       assert(await present.evaluate(() => !document.body.classList.contains('is-idle')), 'バーが出ない');
-      await present.waitForTimeout(3000);
-      assert(await present.evaluate(() => document.body.classList.contains('is-idle') && getComputedStyle(document.querySelector('#bar')).opacity === '0'), 'バーが消えない');
+      await waitFor(() => present.evaluate(() => document.body.classList.contains('is-idle') && getComputedStyle(document.querySelector('#bar')).opacity === '0'), 'バーが消える');
       assert(await present.evaluate(() => getComputedStyle(document.querySelector('#stage')).cursor === 'none'), 'カーソルが隠れない');
     });
 
@@ -200,12 +199,10 @@ async function runDeck(src, port) {
       await presentAt(present, 0);
     });
 
-    await test('経過時間：最初の送りで動き出し、一時停止・リセットできる。目標を入れると残りが出る', async () => {
+    await test('経過時間：最初の送りで動き出し、一時停止・リセットできる。制限時間を入れると残りが出る', async () => {
       await presenter.click('#t-reset');
       await presenter.keyboard.press('ArrowRight');
-      await presenter.waitForTimeout(1300);
-      const t1 = await presenter.evaluate(() => document.querySelector('#elapsed').textContent);
-      assert(t1 !== '00:00', `動いていない: ${t1}`);
+      await waitFor(() => presenter.evaluate(() => document.querySelector('#elapsed').textContent !== '00:00'), '経過時間が進む');
       await presenter.click('#t-toggle');
       const paused = await presenter.evaluate(() => document.querySelector('#elapsed').textContent);
       await presenter.waitForTimeout(1200);
@@ -269,6 +266,36 @@ async function runDeck(src, port) {
       assert(await editor.evaluate(() => document.querySelector('#banner').hidden), 'エディターに外部変更の警告が出てしまった');
     });
 
+    await test('制限時間は両画面で変更・解除でき、原稿には書き込まない', async () => {
+      const before = await read();
+      const limit = editor.locator('#time-limit');
+      assert(await limit.inputValue() === '10', '発表者画面で設定した制限時間を引き継がない');
+      await presenter.click('#t-reset');
+      await limit.fill('1');
+      await waitFor(() => presenter.evaluate(() => document.querySelector('#remaining').textContent === '01:00'), '制限時間を反映');
+      for (const value of ['0', '1.5', '601']) {
+        await limit.fill(value);
+        await limit.blur();
+        assert(await limit.inputValue() === '1', `無効な制限時間: ${value}`);
+      }
+      await present.keyboard.press('ArrowRight');
+      await waitFor(() => presenter.evaluate(() => window.__presenter.timer.running), '発表画面から送って計測開始');
+      await presenter.click('#t-toggle');
+      // 一時停止したまま、制限時間の直前と超過後を再現する。
+      for (const [ms, level, time] of [[59500, 'warn', '00:01'], [62000, 'over', '+00:02']]) {
+        await presenter.evaluate((ms) => { window.__presenter.timer.acc = ms; }, ms);
+        await waitFor(() => presenter.evaluate(([level, time]) => document.querySelector('#remain-box').dataset.level === level &&
+          document.querySelector('#remaining').textContent === time, [level, time]), time);
+      }
+      await presenter.fill('#target', '');
+      await waitFor(() => editor.evaluate(() => document.querySelector('#time-limit').value === ''), '制限時間を解除');
+      assert(await presenter.textContent('#remaining') === '--:--', '解除後も残り時間が出ている');
+      await limit.fill('15');
+      await limit.press('Enter');
+      await waitFor(() => presenter.evaluate(() => document.querySelector('#remaining').textContent === '13:58'), '経過時間を保って再設定');
+      assert(await read() === before && await editor.evaluate(() => window.__editor.state.text === window.__editor.state.saved), '原稿が変わった');
+    });
+
     await test('エディターの「発表」ボタンと ⌘⏎ で、今のページから両画面が開く', async () => {
       await present.close(); await presenter.close();
       const n = Math.min(5, count);
@@ -289,6 +316,8 @@ async function runDeck(src, port) {
       await presenter.waitForFunction(() => document.body.classList.contains('is-ready'), null, { timeout: 30000 });
       await presentAt(present, n - 1);
       await presenterAt(presenter, n - 1);
+      assert(await presenter.textContent('#remaining') === '15:00', '発表前の制限時間を引き継がない');
+      assert(!await presenter.evaluate(() => window.__presenter.timer.running), '開いただけで計測が始まった');
       // ⌘⏎：開いている窓がそのページへ移る
       const m = Math.min(3, count);
       await editor.evaluate((m) => window.__editor.go(m - 1), m);
