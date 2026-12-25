@@ -12,4 +12,36 @@
 :root [stroke="#b9c0c6" i]:not(svg svg, svg svg *, [data-fixed-color], [data-fixed-color] *) { stroke: #c3b7ca }
 :root > rect:first-of-type[fill="#fff" i] { fill: #fcfafd }
 </style>
+
+<style id="jinno-black" data-jinno-palette="black">
+:root:has(#jinno-black:target) [fill="#2f6273" i]:not(svg svg, svg svg *, [data-fixed-color], [data-fixed-color] *) { fill: #ffffff }
+:root:has(#jinno-black:target) [fill="#3a3f44" i]:not(svg svg, svg svg *, [data-fixed-color], [data-fixed-color] *) { fill: #ffffff }
+:root:has(#jinno-black:target) [fill="#3d444b" i]:not(svg svg, svg svg *, [data-fixed-color], [data-fixed-color] *) { fill: #ffffff }
+:root:has(#jinno-black:target) [fill="#69727a" i]:not(svg svg, svg svg *, [data-fixed-color], [data-fixed-color] *) { fill: #b4b4b9 }
+:root:has(#jinno-black:target) [fill="#c2703d" i]:not(svg svg, svg svg *, [data-fixed-color], [data-fixed-color] *) { fill: #e79a6b }
+:root:has(#jinno-black:target) [fill="#edf4f6" i]:not(svg svg, svg svg *, [data-fixed-color], [data-fixed-color] *) { fill: #2b2b2d }
+:root:has(#jinno-black:target) [fill="#f4f5f7" i]:not(svg svg, svg svg *, [data-fixed-color], [data-fixed-color] *) { fill: #1f1f21 }
+:root:has(#jinno-black:target) [fill="#fff" i]:not(svg svg, svg svg *, [data-fixed-color], [data-fixed-color] *) { fill: #000000 }
+:root:has(#jinno-black:target) [stroke="#2e8b6f" i]:not(svg svg, svg svg *, [data-fixed-color], [data-fixed-color] *) { stroke: #7cc9ac }
+:root:has(#jinno-black:target) [stroke="#3a3f44" i]:not(svg svg, svg svg *, [data-fixed-color], [data-fixed-color] *) { stroke: #ffffff }
+:root:has(#jinno-black:target) [stroke="#3d444b" i]:not(svg svg, svg svg *, [data-fixed-color], [data-fixed-color] *) { stroke: #ffffff }
+:root:has(#jinno-black:target) [stroke="#4a8399" i]:not(svg svg, svg svg *, [data-fixed-color], [data-fixed-color] *) { stroke: #ffffff }
+:root:has(#jinno-black:target) [stroke="#b9c0c6" i]:not(svg svg, svg svg *, [data-fixed-color], [data-fixed-color] *) { stroke: #7c7c82 }
+:root:has(#jinno-black:target) [stroke="#c2703d" i]:not(svg svg, svg svg *, [data-fixed-color], [data-fixed-color] *) { stroke: #e79a6b }
+:root:has(#jinno-black:target) > rect:first-of-type[fill="#fff" i] { fill: #000000 }
+:root:has(#jinno-black:target) { fill: #ffffff }
+</style>
+
+<style id="jinno-white" data-jinno-palette="white">
+:root:has(#jinno-white:target) [fill="#2f6273" i]:not(svg svg, svg svg *, [data-fixed-color], [data-fixed-color] *) { fill: #000000 }
+:root:has(#jinno-white:target) [fill="#3a3f44" i]:not(svg svg, svg svg *, [data-fixed-color], [data-fixed-color] *) { fill: #000000 }
+:root:has(#jinno-white:target) [fill="#3d444b" i]:not(svg svg, svg svg *, [data-fixed-color], [data-fixed-color] *) { fill: #000000 }
+:root:has(#jinno-white:target) [fill="#69727a" i]:not(svg svg, svg svg *, [data-fixed-color], [data-fixed-color] *) { fill: #5a5a5f }
+:root:has(#jinno-white:target) [fill="#edf4f6" i]:not(svg svg, svg svg *, [data-fixed-color], [data-fixed-color] *) { fill: #ececef }
+:root:has(#jinno-white:target) [fill="#f4f5f7" i]:not(svg svg, svg svg *, [data-fixed-color], [data-fixed-color] *) { fill: #f3f3f5 }
+:root:has(#jinno-white:target) [stroke="#3a3f44" i]:not(svg svg, svg svg *, [data-fixed-color], [data-fixed-color] *) { stroke: #000000 }
+:root:has(#jinno-white:target) [stroke="#3d444b" i]:not(svg svg, svg svg *, [data-fixed-color], [data-fixed-color] *) { stroke: #000000 }
+:root:has(#jinno-white:target) [stroke="#4a8399" i]:not(svg svg, svg svg *, [data-fixed-color], [data-fixed-color] *) { stroke: #000000 }
+:root:has(#jinno-white:target) [stroke="#b9c0c6" i]:not(svg svg, svg svg *, [data-fixed-color], [data-fixed-color] *) { stroke: #a0a0a5 }
+</style>
 </svg>

@@ -1,0 +1,131 @@
+/* @theme white */
+/* @size 16:9 1280px 720px */
+@import 'petrol';
+
+/* 白と黒だけで組む。タイトルの罫と縦線を外し、タイトルを一回り大きく置く。
+   ほかのテーマから切り替えても折り返しが変わらないよう、リードの大きさは petrol と同じにする。
+   色が付くのは Agent の緑・注意の橙・公式アイコン・写真だけ。配色を反転したものが black。
+   骨組みを直すときはここを直す（black は変数だけを替える）。 */
+section, section:where(.classic, .stage) {
+  --paper: #ffffff;
+  --band: #f3f3f5;
+  --panel: #ffffff;
+  --rule: #d4d4d8;
+  --line: #77777c;
+  --ink: #000000;
+  --ink-2: #1f1f21;
+  --ink-b: #000000;
+  --muted: #5f5f64;
+  --accent: #000000;
+  --accent-d: #000000;
+  --accent-l: #ececef;
+  --emphasis-color: var(--ink-b);
+  --on-accent: #ffffff;
+  --agent: #1f7f5c;
+  --stage-color: #000000;
+  --code-key: #b02a5b;
+  --code-string: #855c00;
+  --code-comment: #66666b;
+  --code-number: #1c64a8;
+  --code-name: #14697a;
+  --code-type: #3a7020;
+  background-color: var(--paper);
+  color: var(--ink);
+}
+section:not(.classic, .stage, .talk) { --fs-title: 43px; }
+section::after, section > footer { color: var(--muted); }
+section > footer .bc-sep { color: var(--line); }
+
+/* 骨格：罫と縦線を置かず、文字の大きさと余白で分ける */
+section:not(.classic, .stage, .cover, .closing, .divider) > h1 { padding: 34px 64px 0 var(--pad-x); border-bottom: 0; letter-spacing: 0; }
+section:not(.classic, .stage, .cover, .closing, .divider) > h1::before { display: none; }
+section:not(.classic, .stage, .cover, .closing, .divider, .statement) > p.lead { margin-top: 10px; line-height: 1.55; }
+section strong { color: var(--ink-b); }
+section .speech-message strong, section .dialogue-bubble strong { color: inherit; }
+section .speech-band .speech-message strong { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .2em; }
+
+/* 掛け合い：私は淡い面、Agent は枠だけ */
+section .dialogue-bubble, section .speech-message { background: var(--band); color: var(--ink); }
+section .dialogue-row.is-right .dialogue-bubble { background: var(--paper); border: 2px solid var(--ink-b); }
+section .dialogue-row.is-right .dialogue-bubble::before { bottom: -9px; border: solid var(--ink-b); border-width: 0 2px 2px 0; }
+section .dialogue-row.is-right .person-icon { color: var(--agent); }
+section .speech-bubble .speech-message::after { border-top-color: var(--band); }
+
+/* 白い地を前提に色を書いている部品 */
+section .purpose-label, section .link-icon, section .scene-arrow > span { background: var(--panel); }
+section .purpose-label { border-top-color: var(--line); }
+section .profile-label { background: var(--ink-b); color: var(--on-accent); }
+section .purpose-arrow, section .flow-arrow, section .scene-arrow, section li li::before, section .note li::before { background: var(--line); }
+section .purpose-arrow::after { border-top-color: var(--line); }
+section .flow.is-horizontal .flow-arrow::after, section .scene-arrow::after { border-left-color: var(--line); }
+section .flow.is-vertical .flow-arrow::after { border-top-color: var(--line); }
+section .steps > div + div::before, section .scene-group + .scene-group, section .scene-frame.is-dashed { border-color: var(--line); }
+
+/* 表 */
+section th { color: var(--muted); border-bottom-color: var(--line); }
+section:is(.classic, .stage) th { background: var(--accent-l); color: var(--ink-b); }
+section:is(.classic, .stage) :is(td, th) { border-color: var(--rule); }
+section:is(.classic, .stage) td:first-child { background: var(--band); }
+section:is(.classic, .stage) > h1 { color: var(--ink-b); }
+
+/* コードの窓：影の代わりに細い線で縁取る */
+section .code-window { background: var(--band); border: 1px solid var(--rule); box-shadow: none; }
+section .code-chrome { background: var(--accent-l); }
+section .code-chrome i { background: var(--line); }
+section .code-chrome span { color: var(--muted); }
+section .code-window pre, section .code-window marp-pre { color: var(--ink); }
+section .code-window :is(.hljs-keyword, .hljs-literal) { color: var(--code-key); }
+section .code-window .hljs-string { color: var(--code-string); }
+section .code-window .hljs-comment { color: var(--code-comment); }
+section .code-window .hljs-number { color: var(--code-number); }
+section .code-window :is(.hljs-attr, .hljs-variable) { color: var(--code-name); }
+section .code-window :is(.hljs-type, .hljs-title, .hljs-built_in) { color: var(--code-type); }
+
+/* 章扉：飾りを外して、章の一覧と大きなタイトルだけにする */
+section.divider:not(.stage) { background: var(--paper); }
+section.divider:not(.classic, .stage)::before, section.divider:not(.classic, .stage) > h1::before { display: none; }
+section.divider:not(.classic, .stage) > h1 { padding: 0 var(--pad-x); font-size: 68px; letter-spacing: 0; }
+section.divider:not(.classic, .stage) > p.lead { margin: 30px var(--pad-x) 0; max-width: none; font-size: 31px; color: var(--ink); }
+section.divider:not(.classic, .stage) > footer { left: var(--pad-x); top: 64px; font-size: 20px; color: var(--muted); }
+section.closing:not(.stage) { background: var(--paper); }
+
+/* 色の面で見せる表紙・章扉（layout: stage）は、地を反転した面にする */
+section.stage:is(.cover, .divider, .closing):not(.cover-talk, .back-cover) { background-color: var(--stage-color); }
+section.stage:is(.cover, .divider, .closing):not(.cover-talk, .back-cover) > :is(h1, p, .blocks, footer),
+section.stage:is(.cover, .divider, .closing):not(.cover-talk, .back-cover) > :is(.blocks, footer) :is(p, span) { color: var(--on-accent); }
+
+/* 表紙と裏表紙：右の面は無彩色。骨組みは共通 */
+section:is(.cover.cover-talk, .closing.back-cover), section:is(.cover.cover-talk, .closing.back-cover).stage {
+  --jk-panel: var(--band);
+  --jk-dot: var(--rule);
+  --jk-arc: var(--rule);
+}
+
+/* 語りかけ・会話・まとめを大きく組むページ（_class: centered hero）。登壇で間を作るところに使う */
+section.hero:not(.classic, .stage) .speech-bubble { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 52px; }
+section.hero:not(.classic, .stage) .speech-bubble .speech-speaker { order: -1; flex-direction: column; gap: 10px; margin: 0; }
+section.hero:not(.classic, .stage) .speech-speaker :is(svg, .speech-speaker-photo) { width: 200px; height: 200px; }
+section.hero:not(.classic, .stage) .speech-speaker svg { stroke-width: 1.1; }
+section.hero:not(.classic, .stage) .speech-bubble .speech-message { padding: 42px 48px; border: 2px solid var(--ink-b); background: var(--paper); font-size: calc(42px * var(--component-scale)); font-weight: 400; line-height: 1.6; }
+section.hero:not(.classic, .stage) .speech-message strong { font-weight: 700; text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: .2em; }
+section.hero:not(.classic, .stage) .speech-bubble .speech-message::after { left: -13px; top: calc(50% - 11px); bottom: auto; width: 22px; height: 22px; border: solid var(--ink-b); border-width: 0 0 2px 2px; background: var(--paper); transform: rotate(45deg); }
+section.hero:not(.classic, .stage) .speech-band .speech-message { padding: 0; background: none; text-align: center; font-size: calc(48px * var(--component-scale)); font-weight: 400; line-height: 1.6; }
+section.hero:not(.classic, .stage) .dialogue { gap: 40px; }
+section.hero:not(.classic, .stage) .dialogue-row { display: flex; flex-direction: row-reverse; align-items: center; justify-content: flex-end; gap: 32px; }
+section.hero:not(.classic, .stage) .dialogue-row.is-right { flex-direction: row; }
+section.hero:not(.classic, .stage) .dialogue-who { flex: none; min-width: 128px; padding: 0; }
+section.hero:not(.classic, .stage) .dialogue .person-icon { width: 124px; height: 124px; }
+section.hero:not(.classic, .stage) .dialogue-bubble { max-width: 900px; padding: 30px 40px; font-size: calc(37px * var(--component-scale)); line-height: 1.55; }
+section.hero:not(.classic, .stage) .dialogue-bubble::before { display: none; }
+section.hero:not(.classic, .stage) .dialogue-who { position: relative; }
+section.hero:not(.classic, .stage) .dialogue-who::before { content: ""; position: absolute; top: calc(50% - 9px); right: -41px; width: 18px; height: 18px; transform: rotate(45deg); background: var(--band); }
+section.hero:not(.classic, .stage) .dialogue-row.is-right .dialogue-who::before { right: auto; left: -42px; background: var(--paper); border: solid var(--ink-b); border-width: 2px 2px 0 0; }
+section.hero:not(.classic, .stage):has(.speech-band) > h1 { font-size: 34px; text-align: center; }
+
+/* layout: talk の hero はさらに大きくする */
+section.talk.hero:not(.classic, .stage) .speech-speaker :is(svg, .speech-speaker-photo) { width: 230px; height: 230px; }
+section.talk.hero:not(.classic, .stage) .speech-bubble .speech-message { font-size: calc(44px * var(--component-scale)); }
+section.talk.hero:not(.classic, .stage) .speech-band .speech-message { font-size: calc(54px * var(--component-scale)); }
+section.talk.hero:not(.classic, .stage) .dialogue .person-icon { width: 136px; height: 136px; }
+section.talk.hero:not(.classic, .stage) .dialogue-who { min-width: 136px; }
+section.talk.hero:not(.classic, .stage) .dialogue-bubble { font-size: calc(39px * var(--component-scale)); }

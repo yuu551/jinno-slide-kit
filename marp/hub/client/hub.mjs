@@ -472,7 +472,7 @@ async function openNew(kind, initialPath = '') {
   if (kind === 'template') {
     const names = {talk: '登壇（短い雛形）', update: 'クラウドのアップデート紹介',
       release: 'アプリのアップデート紹介', webinar: 'ウェビナー', lightning: 'ライトニングトーク', blank: '白紙'};
-    const themes = {paper: 'Paper（紫）', petrol: 'Petrol（青緑）'};
+    const themes = {paper: 'Paper（紫）', petrol: 'Petrol（青緑）', black: 'Black（黒）', white: 'White（白）'};
     const templates=state.templates;
     let selected='talk';
     dialog(`<h2>資料の型を選ぶ</h2><p class="hb-muted">用途に合う型から始めて、本文や図を書き換えます。</p>

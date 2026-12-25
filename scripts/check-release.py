@@ -28,6 +28,7 @@ GALLERY_PDFS = {
     "examples/gallery/cognito-cimd/cognito-cimd.pdf": "2b0c5f917fbd7c181056fc899748008409cc6a470d2d0e8a1483e7f863fa8688",
     "examples/gallery/jev-guardrail/jev-guardrail.pdf": "c32c06184b389769a7269bf4b528c85145cc667ed324f9f47cc1fec0b17aec7e",
     "examples/gallery/rag-webinar/rag-webinar.pdf": "cc38edb5e36ec7e032803200682967d7a17a6843df4a9e8b12da4f7aa97f1119",
+    "examples/gallery/strands-ecosystem/strands-ecosystem.pdf": "5fbe8581a5d17450aedcdbb2b89af91cf30c61c3e2adc719e2e1ea38c0194d22",
 }
 LICENSED_FONTS = {
     "marp/themes/assets/NotoSansJP-Book450.woff2": "ec4c61de6915ba9bb08324eaa98381600f041e1a93ea04c829be6ce0ac97149d",

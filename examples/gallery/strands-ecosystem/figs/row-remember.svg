@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="480" viewBox="0 0 380 480" role="img"><g transform="translate(70 90) scale(3.076923076923077)" fill="none" stroke="#232f3e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 66V14H30L38 24H72V66Z"/><path d="M20 38H58M20 51H46"/></g><text x="190" y="396" fill="#232f3e" font-family="Noto Sans JP, Hiragino Sans, sans-serif" font-size="40" font-weight="700" text-anchor="middle" xml:space="preserve">Stash</text>
+<style data-jinno-palette="dark" media="(prefers-color-scheme: dark)">
+:root [fill="#232f3e" i]:not(svg svg, svg svg *, [data-fixed-color], [data-fixed-color] *) { fill: #342a3c }
+:root [stroke="#232f3e" i]:not(svg svg, svg svg *, [data-fixed-color], [data-fixed-color] *) { stroke: #342a3c }
+</style>
+
+<style id="jinno-black" data-jinno-palette="black">
+:root:has(#jinno-black:target) [fill="#232f3e" i]:not(svg svg, svg svg *, [data-fixed-color], [data-fixed-color] *) { fill: #ffffff }
+:root:has(#jinno-black:target) [stroke="#232f3e" i]:not(svg svg, svg svg *, [data-fixed-color], [data-fixed-color] *) { stroke: #ffffff }
+:root:has(#jinno-black:target) { fill: #ffffff }
+</style>
+
+<style id="jinno-white" data-jinno-palette="white">
+:root:has(#jinno-white:target) [fill="#232f3e" i]:not(svg svg, svg svg *, [data-fixed-color], [data-fixed-color] *) { fill: #000000 }
+:root:has(#jinno-white:target) [stroke="#232f3e" i]:not(svg svg, svg svg *, [data-fixed-color], [data-fixed-color] *) { stroke: #000000 }
+</style>
+</svg>

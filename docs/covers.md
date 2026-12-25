@@ -1,6 +1,6 @@
 # 表紙と裏表紙の作り方
 
-表紙には `cover cover-talk`、裏表紙には `closing back-cover` を指定します。どちらも左に題名と発表者名を置き、右に同じ挿絵を使います。Petrol と Paper は右側が淡い色に、`layout: stage` を指定した資料では濃い色になります。
+表紙には `cover cover-talk`、裏表紙には `closing back-cover` を指定します。どちらも左に題名と発表者名を置き、右に同じ挿絵を使います。Petrol・Paper・White は右側が淡い色に、Black は暗い灰色に、`layout: stage` を指定した資料では濃い色になります。
 
 | 原稿の要素 | 表紙と裏表紙への入れ方 |
 | --- | --- |
@@ -11,5 +11,7 @@
 | 挿絵 | 右の560×720pxに、題材の仕組みが伝わる絵を一つ置きます。背景の点と円弧はテーマが描くので、挿絵の地は透明にします。 |
 
 エディターの「挿入」から裏表紙を追加すると、1ページ目の肩・署名・挿絵が引き継がれます。表裏を並べて、改行と署名の位置を確認してください。
+
+`layout: talk` を指定した資料では右の面を置かず、題名を中央に大きく組み、その下に扱う部品のアイコンを横に並べます。挿絵は1080×128pxの横長にします。見本は作例の [増えすぎたStrandsを全部整理してみた](../examples/gallery/strands-ecosystem/slides.md) です。
 
 [S3解説の表紙と裏表紙（Petrol）](images/gallery/jackets-petrol-s3.png) · [同じ表紙と裏表紙（Paper）](images/gallery/jackets-paper-s3.png)

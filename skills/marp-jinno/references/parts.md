@@ -39,19 +39,23 @@ before().save(OUT / 'before.svg')
 | `f.R(x, y, w, h, fill, stroke, sw, rx, dash)` | 四角。区画は `fill=GRAY, stroke=None` |
 | `f.L(pts, c=LINE, w=1.6, arrow=False, dash=False, both=False)` | 折れ線。矢じりは線と同じ色 |
 | `f.A(x1, y1, x2, y2, label='', z=20, c=LINE, dy=-11)` | まっすぐな矢印と1行のラベル |
-| `f.icon(x, y, kind, label, sub, size=72, tone)` | 線画。kind は `user` `agent` `document` `database` `service` `settings` `identity` `lock` `key` `token` `vault` `terminal` `browser` `search` `clock` `shield` `log` `tool` `approval` `receipt` `budget` `wallet` `refund` `device` `globe` |
+| `f.icon(x, y, kind, label, sub, size=72, tone)` | 線画。kind は `user` `agent` `document` `database` `service` `settings` `identity` `lock` `key` `token` `vault` `terminal` `browser` `search` `clock` `shield` `log` `tool` `approval` `receipt` `budget` `wallet` `refund` `device` `globe` `chip` `box` `folder` `checklist` `branch` `flask` `code` `upload` `laptop` |
 | `f.aws(x, y, name, label, sub, size=64)` | AWSの公式アイコン。name はサービス名（`'API Gateway'`）か `slides icons find` が返す名前 |
 | `f.bubble(x, y, w, s, tip)` | 灰色の吹き出し（1〜2行）。tip=(x, y) は話し手の頭やアイコンの縁 |
 | `f.think(x, y, w, s, tip)` | 考えごとの雲。声に出す前の迷い |
 | `f.box(x, y, w, h, s, sub, tone='n')` | 名前と補足を中央に置く箱。tone='a' で主役 |
 | `f.frame(x, y, w, h, label, aws=None, tone='n', dash=False)` | サービスや環境の境界。左上に名前と公式アイコン |
 | `f.card(x, y, w, h, title, body, tone)` | 上辺だけ色の付いた白いカード。締めや観点の列 |
+| `f.panel(x, y, w, h, title, body, kind, tone)` | 見出し28px・値24pxを左に、線画を右上に置く枠。登壇の全体図と工程の箱 |
 | `f.head(x, y, s, w, tone)` | 見出しと下線（「今まで」「これから」） |
 | `f.tag(x, y, s, tone)` | 小さな札（用語・「例」）。幅を返す |
 | `f.num(x, y, n)` `f.ok(x, y)` `f.ng(x, y)` `f.warn(x, y)` | 番号・✓・×・⚠ |
 | `f.blocked(pts, label)` | 止める経路。最後に×と理由 |
-| `f.code(x, y, w, lines, title, hl)` | 暗い地のコード窓。高さを返す |
+| `f.code(x, y, w, lines, title, hl)` | 暗い地のコード窓。どのテーマでも暗いまま。高さを返す |
 | `facts(f, x, y, w, items)` | 事実のタイル。items は (見出し, 値, 補足) |
+| `icon_file(path, kind)` | 線画1つの SVG。表の1列目に `![w:44](figs/i-user.svg)` で置く |
+| `icon_column(path, items)` | 章扉の右に置く部品の列。items は (線画, 名前) を1〜4個。原稿は `![h:480](figs/row-x.svg)`。`layout: classic` と `stage` の資料では使わない |
+| `icon_row(path, items)` | `layout: talk` の表紙と裏表紙に置く部品の列。items は (線画, 名前) を5〜9個。`figs/cover-art.svg` として書き出す |
 | `steps(f, x, y, items, gap)` | 番号つきの手順。items は (操作, 補足) |
 
 - `frame()` と `R()` は中を塗るので、先に置いた線画やアイコンを隠す。境界の枠は先に描き、中の役者や箱をあとから描く。

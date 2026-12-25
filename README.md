@@ -19,6 +19,13 @@
 
 ![RAGの図をダブルクリックし、「約300トークンずつ」を「約500トークンずつ」に直して箱の色を変え、保存するとスライドに反映される様子](docs/images/svg-edit.gif)
 
+### テーマを選ぶ
+
+テーマは青緑の `petrol`、紫の `paper`、黒地の `black`、白地の `white` の4つです。原稿の `theme:` を1行替えるだけで、図の色も一緒に切り替わります！
+会場で見せる登壇なら `layout: talk` も足してみてください。タイトルやリード、表が後ろの席からも読める大きさになります。
+
+![同じページを4つのテーマで並べた画像。左上が青緑のpetrol、右上が紫のpaper、左下が黒地に白のblack、右下が白地に黒のwhite](docs/images/themes.png)
+
 ### AI にフィードバックする
 
 エディターの右側の「メモ」タブで気になるページや図にメモを残せます。「エージェント向けにコピー」を押すとメモをまとめてコピーできます。
@@ -94,6 +101,10 @@ cd jinno-slide-kit
 図が主役のページを集めました。画像を押すと PDF が開きます。
 
 作例はどれも一度で出したものではなく、何度も手を入れて仕上げました。キットで完璧な資料が一発でできるわけではないので、AI が作った原稿は自分で読み直して推敲するのが大事です！
+
+**[増えすぎたStrandsを全部整理してみた（59枚）](examples/gallery/strands-ecosystem/strands-ecosystem.pdf)** · 黒いテーマの登壇。昔と今の比較、全体図、Box が操作を調べる流れ
+
+<p><a href="examples/gallery/strands-ecosystem/strands-ecosystem.pdf"><img src="docs/images/pages/strands-ecosystem-4.png" width="32%" alt="左に2025年5月のStrands Agents SDKが1つ、右に2026年12月の12個の名前を並べた図"></a> <a href="examples/gallery/strands-ecosystem/strands-ecosystem.pdf"><img src="docs/images/pages/strands-ecosystem-7.png" width="32%" alt="CLI・Harness・SDK・Box・Stash・Decider・Evalsを役割で並べた全体図"></a> <a href="examples/gallery/strands-ecosystem/strands-ecosystem.pdf"><img src="docs/images/pages/strands-ecosystem-29.png" width="32%" alt="Claude Codeのコマンドと通信をBoxが調べ、git pushだけ理由を返して止める図"></a></p>
 
 **[LiteLLMのガードレールにJevを入れてみた（46枚）](examples/gallery/jev-guardrail/jev-guardrail.pdf)** · 判定時間のグラフ、3つの形式の比較、AWS の構成図
 

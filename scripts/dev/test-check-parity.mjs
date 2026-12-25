@@ -64,11 +64,15 @@ ${lead}
 ${bullets}
 `;
 // ページ番号と、CLI が出すはずの指摘
-const EXPECT = { 3: 'title-wrap', 4: 'lead-lines', 5: 'overflow-footer' };
+// 5ページ目は、行の位置がテーマで変わる。フッターに重なる行がなく、次の行がスライドの外へ出るときもある
+const EXPECT = { 3: ['title-wrap'], 4: ['lead-lines'], 5: ['overflow-footer', 'overflow-slide'] };
 const FIXTURES = {
   'fixture-talk': fixture('theme: petrol'),
   'fixture-classic': fixture('theme: petrol\nlayout: classic'),
   'fixture-paper': fixture('theme: paper'),
+  'fixture-black': fixture('theme: black'),
+  'fixture-white': fixture('theme: white'),
+  'fixture-large': fixture('theme: black\nlayout: talk'),
 };
 
 const results = [];
@@ -144,7 +148,7 @@ async function editorThumbs(md, port) {
 }
 
 const decks = [
-  ...['jev-guardrail', 'rag-webinar', 'cognito-cimd'].map((n) => [n, path.join(root, 'examples/gallery', n)]),
+  ...['strands-ecosystem', 'jev-guardrail', 'rag-webinar', 'cognito-cimd'].map((n) => [n, path.join(root, 'examples/gallery', n)]),
   ...(await fs.readdir(path.join(root, 'marp/templates'))).sort().map((n) => [n, path.join(root, 'marp/templates', n)]),
   ...Object.keys(FIXTURES).map((n) => [n, null]),
 ];
@@ -160,7 +164,7 @@ for (const [name, src] of decks) {
   if (FIXTURES[name]) {
     await test(`[${name}] わざと起こした見出しの2行・長いリード・はみ出しを CLI が見つける`, async () => {
       const got = keys(cli);
-      for (const [p, type] of Object.entries(EXPECT)) if (!got.includes(`${p}:${type}`)) throw new Error(`${p}ページ目に ${type} がありません（${JSON.stringify(got)}）`);
+      for (const [p, types] of Object.entries(EXPECT)) if (!types.some((type) => got.includes(`${p}:${type}`))) throw new Error(`${p}ページ目に ${types.join(' か ')} がありません（${JSON.stringify(got)}）`);
       if (got.some((k) => k.startsWith('2:'))) throw new Error(`1行の見出しのページに指摘があります（${JSON.stringify(got)}）`);
     });
   }

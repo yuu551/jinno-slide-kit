@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" role="img"><g transform="translate(3 3) scale(0.5384615384615384)" fill="none" stroke="#232f3e" stroke-width="4.1" stroke-linecap="round" stroke-linejoin="round"><path d="M25 20L6 39L25 58M53 20L72 39L53 58M46 12L32 66"/></g>
+<style data-jinno-palette="dark" media="(prefers-color-scheme: dark)">
+:root [stroke="#232f3e" i]:not(svg svg, svg svg *, [data-fixed-color], [data-fixed-color] *) { stroke: #342a3c }
+</style>
+
+<style id="jinno-black" data-jinno-palette="black">
+:root:has(#jinno-black:target) [stroke="#232f3e" i]:not(svg svg, svg svg *, [data-fixed-color], [data-fixed-color] *) { stroke: #ffffff }
+:root:has(#jinno-black:target) { fill: #ffffff }
+</style>
+
+<style id="jinno-white" data-jinno-palette="white">
+:root:has(#jinno-white:target) [stroke="#232f3e" i]:not(svg svg, svg svg *, [data-fixed-color], [data-fixed-color] *) { stroke: #000000 }
+</style>
+</svg>

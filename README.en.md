@@ -18,6 +18,13 @@ Double-click a diagram in the editor to open the SVG editor. Change the text or 
 
 ![Double-clicking the RAG diagram, changing a label from about 300 tokens to about 500 tokens, recoloring the box, and saving updates the slide](docs/images/svg-edit.gif)
 
+### Choose a theme
+
+Pick from four themes: `petrol` (teal), `paper` (purple), `black` (white on black), and `white` (black on white). Change the `theme:` line in your Markdown and the diagram colors switch too!
+For a talk in a large room, add `layout: talk` to enlarge the titles, leads, and tables.
+
+![The same slide in four themes: teal petrol at top left, purple paper at top right, white-on-black black at bottom left, and black-on-white white at bottom right](docs/images/themes.png)
+
 ### Give feedback to the AI
 
 In the editor, open the メモ (Notes) tab on the right and leave notes on any page or diagram you want changed. Click エージェント向けにコピー (Copy for agent) to copy all the notes at once.
@@ -92,6 +99,10 @@ Try attaching a diagram you drew and asking, “Use this repo as a starting poin
 These pages put the diagrams first. Click any image to open the PDF.
 
 None of these decks came out in one shot. Each went through many rounds of edits. The kit won’t give you a perfect deck on the first try, so take the time to reread and polish what the AI drafts!
+
+**[Sorting out the growing Strands family (59 slides)](examples/gallery/strands-ecosystem/strands-ecosystem.pdf)** · a talk in the black theme with a then-and-now comparison, one overview map, and how Box checks each action
+
+<p><a href="examples/gallery/strands-ecosystem/strands-ecosystem.pdf"><img src="docs/images/pages/strands-ecosystem-4.png" width="32%" alt="One Strands Agents SDK in May 2025 on the left, twelve names in December 2026 on the right"></a> <a href="examples/gallery/strands-ecosystem/strands-ecosystem.pdf"><img src="docs/images/pages/strands-ecosystem-7.png" width="32%" alt="Overview map placing CLI, Harness, SDK, Box, Stash, Decider, and Evals by role"></a> <a href="examples/gallery/strands-ecosystem/strands-ecosystem.pdf"><img src="docs/images/pages/strands-ecosystem-29.png" width="32%" alt="Box checks commands and traffic from Claude Code and blocks only git push with a reason"></a></p>
 
 **[Using Jev as a LiteLLM guardrail (46 slides)](examples/gallery/jev-guardrail/jev-guardrail.pdf)** · a latency chart, three answer formats side by side, and an AWS architecture
 

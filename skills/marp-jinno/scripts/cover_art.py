@@ -8,7 +8,7 @@
 語彙は白いカード、淡い棒、つなぐ線、主役の面の4つに限る。立体、窓の飾り、
 アイコンの羅列、英字の見出しは描かない。濃い面（stage）でもそのまま読めるよう、
 カードは白で塗り、輪郭と線はアクセントにする。色はPetrolで指定し、
-`uv run marp/scripts/figure_palette.py <figs>` でPaperの色を足す。
+`uv run marp/scripts/figure_palette.py <figs>` でほかのテーマの色を足す。
 """
 from html import escape
 from pathlib import Path

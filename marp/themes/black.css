@@ -1,0 +1,29 @@
+/* @theme black */
+/* @size 16:9 1280px 720px */
+@import 'white';
+
+/* white の反転。純黒の地に白い文字。骨組みは white.css にあるので、ここには変数だけを書く。 */
+section, section:where(.classic, .stage) {
+  --paper: #000000;
+  --band: #1a1a1b;
+  --panel: #2b2b2d;
+  --rule: #3a3a3c;
+  --line: #98989d;
+  --ink: #ffffff;
+  --ink-2: #ebebed;
+  --ink-b: #ffffff;
+  --muted: #b0b0b5;
+  --accent: #ffffff;
+  --accent-d: #ffffff;
+  --accent-l: #2b2b2d;
+  --on-accent: #000000;
+  --agent: #7cc9ac;
+  --stage-color: #ffffff;
+  --code-key: #f29bb5;
+  --code-string: #eacb7a;
+  --code-comment: #9b9ba1;
+  --code-number: #8cc8f0;
+  --code-name: #8fd3e0;
+  --code-type: #b5dc95;
+}
+section .scene-arrow > span { background: var(--paper); }

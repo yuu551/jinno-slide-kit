@@ -1,13 +1,13 @@
 ---
 name: marp-jinno
-description: 神野さんの登壇・ウェビナー・技術アップデート紹介のスライドをMarp（Markdown＋SVG）で作成・改稿・検査する。一つの具体例を全ページで通し、人とAgentの線画・AWSの公式アイコン・灰色の吹き出しを使った構成図や変更前後の図で説明する。表と箇条書きで済ませず、読点の少ない日本語で書く。「Marpで作って」「アップデートをスライドに」「What's Newを資料にして」「神野さん風に」「図を増やして」「見切れを検査して」と言われたときに使う。
+description: 神野さんの登壇・ウェビナー・技術アップデート紹介のスライドをMarp（Markdown＋SVG）で作成・改稿・検査する。一つの具体例を全ページで通し、人とAgentの線画・AWSの公式アイコン・灰色の吹き出しを使った構成図や変更前後の図で説明する。表と箇条書きで済ませず、読点の少ない日本語で書く。「Marpで作って」「アップデートをスライドに」「What's Newを資料にして」「神野さん風に」「図を増やして」「見切れを検査して」「登壇資料を作って」「黒いスライドで」「ダークテーマで」「白黒でシンプルに」と言われたときに使う。
 ---
 
 # 神野さん風のスライドをMarpで作る
 
 キットは `{{KIT}}`。リポジトリから直接読む場合は、このスキルを含むリポジトリのルートを使う。以下のパスとコマンドはキット基準で、`node marp/bin/slides.mjs` を `slides` と略す。
 
-仕上がりの基準は同梱の作例3本（`examples/gallery/` の jev-guardrail・rag-webinar・cognito-cimd）。どれも図のページが約7割、表のページは0〜2枚、箇条書きだけのページはない。タイトルとリードだけを続けて読んでも話がつながり、図には「誰が・何を・どこへ・どの条件で」が描いてある。
+仕上がりの基準は同梱の作例4本（`examples/gallery/` の strands-ecosystem・jev-guardrail・rag-webinar・cognito-cimd）。会場で見せる登壇は、まず strands-ecosystem（黒、59枚）を見本にする。ほかの3本は、どれも図のページが約7割、表のページは0〜2枚、箇条書きだけのページはない。タイトルとリードだけを続けて読んでも話がつながり、図には「誰が・何を・どこへ・どの条件で」が描いてある。
 
 ## 読む順番
 
@@ -16,10 +16,11 @@ description: 神野さんの登壇・ウェビナー・技術アップデート�
 1. [話の組み立てとリード](references/story.md)。一つの具体例を通す・ページごとに役割を変える・リードだけで筋が通る
 2. [型と見本のページ](references/types.md)。型ごとのページの並びと、同じ役割の作例ページの対応表
 3. アップデート紹介なら [アップデート紹介の型](references/update.md)。今まで → 何が変わったか → 何がうれしいか を図で見せる
-4. キットの `docs/japanese-rules.md`。とくに「読点」と「スライドのタイトル・リード・図」の節
-5. [図の選び方](references/figures.md)。表で済ませない・役者と吹き出し・配色・大きさ
-6. [作図の部品](references/parts.md)。`scripts/jfig.py` の使い方と、型ごとのコード
-7. [AWSの公式アイコン](references/aws-icons.md)。取得のしかたと図への入れ方
+4. 登壇なら [登壇の組み立て](references/talk.md)。昔の印象からの入り・章ごとに塗る全体図・1つの頼みごと・最後の回収
+5. キットの `docs/japanese-rules.md`。とくに「読点」と「スライドのタイトル・リード・図」の節
+6. [図の選び方](references/figures.md)。表で済ませない・役者と吹き出し・配色・大きさ
+7. [作図の部品](references/parts.md)。`scripts/jfig.py` の使い方と、型ごとのコード
+8. [AWSの公式アイコン](references/aws-icons.md)。取得のしかたと図への入れ方
 
 部品の正確な書式（表紙・会話・帯など）はキットの `docs/cheatsheet.md` にある。
 
@@ -28,11 +29,26 @@ description: 神野さんの登壇・ウェビナー・技術アップデート�
 1. 一次資料を読む。アップデートなら What's New と公式ドキュメントから、発表日・対象・提供範囲・設定名・手順・料金・制約・記事の中の具体例を抜き出す。書いていないことは書かない。料金や地域が記事にないなら「記事に記載なし」と書く。推測には（想定）を付ける。
 2. 発表者の名前を決める。依頼に名前がなければ利用者に聞く。聞けないときは `git config user.name` を使う。`slides new` は `--author` か git の user.name で表紙と裏表紙の名前を入れる。「Your Name」のまま出さない。
 3. 一つの具体例・聴き手・読後にできることを決め、ページの表を書く。各ページに「タイトル（読点なし）」「リード1〜2文」「図の型（下の表から選ぶ）」「見本にする作例のページ」を1行ずつ書く。この段階で「図のページの割合」と「表のページの数」を数え、下の目安を満たしてから作り始める。
-4. 雛形から資料を作る。`slides new <資料フォルダー> --template update --title "…" --author "…"`（型は `slides templates`）。雛形の文・`figs/` の図・`figs/src/make_figs.py` は見本なので、すべて題材に合わせて書き直し、使わない図は消す（残すと `figure-orphan` に出る）。雛形の `make_figs.py` は jfig を使っていないので、先頭の `# /// script` の見出しだけ残して jfig で書き直す。
+4. 雛形から資料を作る。`slides new <資料フォルダー> --template update --title "…" --author "…"`（型は `slides templates`、テーマは下の「テーマを選ぶ」）。雛形の文・`figs/` の図・`figs/src/make_figs.py` は見本なので、すべて題材に合わせて書き直し、使わない図は消す（残すと `figure-orphan` に出る）。会場で見せる登壇は `--template talk --theme black` で作り、フロントマターに `layout: talk` を足して、[登壇の組み立て](references/talk.md) と作例の strands-ecosystem の `slides.md`・`figs/src/make_figs.py` を読んで組み立てる。雛形の `make_figs.py` は jfig を使っていないので、先頭の `# /// script` の見出しだけ残して jfig で書き直す。
 5. 公式アイコンを用意する。AWSのサービスを図に描くなら、先に `slides icons fetch`（初回だけ）を実行し、`slides icons find <語>` で名前を確認する。取得できない環境はキットの `docs/aws-icons.md` の手動の手順を使う。
 6. 図を描く。作図スクリプトを `figs/src/make_figs.py` に書き、先頭で `from jfig import *` する。`slides figs <slides.md>` で図を作り直し、図の文字を検査する（`slides figs` は jfig を読めるようにして実行する）。表紙の挿絵 `figs/cover-art.svg` も同じ `make_figs.py` の中で `scripts/cover_art.py` を使って題材に合わせて描き直す（[作図の部品](references/parts.md) の「表紙の挿絵」）。
 7. 検査して目で見る。`slides check <slides.md> --contact --verbose` で error を0にし、warn と info を1件ずつ直す。`.check/contact-01.png` で全体を、`.check/pages/pNNN.png` で図のページを実寸で見る。見本にした作例のページ（PDFは `examples/gallery/<名前>/<名前>.pdf`、Readツールでページ指定して開ける）と並べ、図の大きさ・文字の量・アイコンと吹き出しの数が同じ水準か比べる。足りなければ図を描き直す。
 8. `slides notes <slides.md>` でタイトルとリードだけを通読し、論理の飛躍と読点の多さを直す。依頼に応じて `slides build <slides.md>` でPDFとHTML、`--pptx` でPowerPointを出す。
+
+## テーマを選ぶ
+
+`slides new` の `--theme` か、原稿の先頭の `theme:` で決める。利用者が色に触れていなければ雛形のテーマのままにする。
+
+| テーマ | 見た目 | 選ぶとき |
+|---|---|---|
+| `petrol` | 白地に青緑 | アップデート紹介・解説。`update` と `release` の既定 |
+| `paper` | 淡い紫の紙 | 勉強会・ウェビナー。`talk`・`webinar`・`lightning` の既定 |
+| `black` | 純黒の地に白い文字 | 「黒」「ダーク」。暗い会場の登壇。作例の strands-ecosystem |
+| `white` | 白い地に黒い文字 | 「白黒」「シンプルに」。明るい会場・印刷 |
+
+`black` と `white` は互いに反転した配色で、文字の大きさと配置は同じ。あとから `theme:` の1行を書き換えれば、本文も図も切り替わる。以前に作った資料で図の色が変わらないときは `slides figs` か `uv run marp/scripts/figure_palette.py <資料>/figs` を一度実行する。
+
+`black` か `white` で出すとき、両方を渡すとき、色を直接書きたくなったときは [テーマと色](references/themes.md) を読む。
 
 ## 仕上がりの目安（作り終えたら数える）
 
@@ -52,9 +68,9 @@ description: 神野さんの登壇・ウェビナー・技術アップデート�
 
 ## 表紙と裏表紙
 
-表紙と裏表紙は同じ骨組みで組む。左の幅620pxに文字を置き、右の560×720の面に挿絵を一つ置く。面の色・28px間隔の点・2本の円弧はテーマが描くので、挿絵は透明な地に題材の主役だけを描く。
+表紙と裏表紙は同じ骨組みで組む。左の幅620pxに文字を置き、右の560×720の面に挿絵を一つ置く。面の色・28px間隔の点・2本の円弧はテーマが描くので、挿絵は透明な地に題材の主役だけを描く。会場で見せる登壇（`layout: talk`）だけは骨組みが違い、題名を中央に大きく置いて、その下に部品のアイコンを並べる（[登壇の組み立て](references/talk.md) の「表紙と最後のページ」）。
 
-挿絵の語彙は白いカード、淡い棒、つなぐ線、主役の面（アクセントで塗る。1枚に1〜2つ）に限る。立体、影、窓の飾り（丸い3つの点やタイトルバー）、アイコンの羅列、英字の見出し、四隅の印は描かない。部品は `scripts/cover_art.py` にある。色はPetrolで指定し、`slides figs` か `uv run marp/scripts/figure_palette.py <資料>/figs` でPaperの色を足す。
+挿絵の語彙は白いカード、淡い棒、つなぐ線、主役の面（アクセントで塗る。1枚に1〜2つ）に限る。立体、影、窓の飾り（丸い3つの点やタイトルバー）、アイコンの羅列、英字の見出し、四隅の印は描かない。部品は `scripts/cover_art.py` にある。色はPetrolで指定し、`slides figs` か `uv run marp/scripts/figure_palette.py <資料>/figs` でほかのテーマの色を足す。
 
 肩の `kicker` には資料名（サービス名など）を書き、`span` に日付・イベント名・持ち時間を書く。`sub` は題名の下の一言、`who` は太字の名前と読み（例 `<b>神野 雄大</b>Yudai Jinno`。下の見本の `{{…}}` は発表者の値に置き換える）。裏表紙は題名の位置に「ありがとうございました」、その下に連絡先のリンクを置き、肩・署名・挿絵は表紙と同じにする。
 

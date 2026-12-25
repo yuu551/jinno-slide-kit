@@ -13,7 +13,7 @@ export function checkLayout({ range }) {
     const base = sec.getBoundingClientRect();
     const rel = (r) => ({ x: r.left - base.left, y: r.top - base.top, r: r.right - base.left, b: r.bottom - base.top });
     const push = (type, level, msg, extra = {}) => res.push({ page: no, type, level, msg, ...extra });
-    const label = (el) => (el.textContent || el.getAttribute?.('src') || '').trim().replace(/\s+/g, ' ').slice(0, 40);
+    const label = (el) => (el.textContent || el.getAttribute?.('src')?.replace(/#jinno-\w+$/, '') || '').trim().replace(/\s+/g, ' ').slice(0, 40);
 
     // 文字の実際の描画範囲（要素の箱ではなく、行ごとの矩形）
     const walker = document.createTreeWalker(sec, NodeFilter.SHOW_TEXT);
@@ -61,20 +61,26 @@ export function checkLayout({ range }) {
         r.setStartBefore(own[0]); r.setEndAfter(own[own.length - 1]);
         const rects = [...r.getClientRects()].filter((x) => x.width > 1 && x.height > 4);
         if (rects.length < 2) continue;
-        const tops = [...new Set(rects.map((x) => Math.round(x.top)))];
-        if (tops.length < 2) continue;
-        const lastTop = Math.max(...tops);
-        const lastW = rects.filter((x) => Math.round(x.top) === lastTop).reduce((a, x) => a + x.width, 0);
+        // 高さが半分以上重なる矩形は同じ行。アイコンと文字のように上端がずれていても1行と数える
+        const lines = [];
+        for (const x of rects.sort((p, q) => p.top - q.top)) {
+          const line = lines.at(-1);
+          const shared = line ? Math.min(line.bottom, x.bottom) - x.top : 0;
+          if (line && shared > Math.min(line.bottom - line.top, x.height) / 2) { line.width += x.width; line.bottom = Math.max(line.bottom, x.bottom); }
+          else lines.push({ top: x.top, bottom: x.bottom, width: x.width });
+        }
+        if (lines.length < 2) continue;
+        const lastW = lines.at(-1).width;
         const fs = parseFloat(getComputedStyle(el).fontSize);
         if (lastW < fs * 2.6) push('widow', 'warn', `最後の行が${Math.max(1, Math.round(lastW / fs))}文字だけ: 「${label(el).slice(-14)}」`);
       }
     }
     // 画像
     for (const img of sec.querySelectorAll('img')) {
-      if (!img.complete || img.naturalWidth === 0) { push('image-missing', 'error', `画像が読めない: ${img.getAttribute('src')}`); continue; }
+      if (!img.complete || img.naturalWidth === 0) { push('image-missing', 'error', `画像が読めない: ${label(img)}`); continue; }
       const want = parseFloat(img.style.height);
       const got = img.getBoundingClientRect().height;
-      if (want && got < want - 1) push('image-shrunk', 'warn', `図が${Math.round(want)}→${Math.round(got)}pxに縮小（横幅の制約）: ${img.getAttribute('src')}`);
+      if (want && got < want - 1) push('image-shrunk', 'warn', `図が${Math.round(want)}→${Math.round(got)}pxに縮小（横幅の制約）: ${label(img)}`);
     }
     // タイトル・リード・パンくず
     const h1 = sec.querySelector(':scope > h1');

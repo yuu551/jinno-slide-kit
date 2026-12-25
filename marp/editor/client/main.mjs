@@ -9,6 +9,7 @@ import { settings } from '../../shared/settings.mjs';
 //   - ページ・部品・表・リストの操作も、すべて Markdown の文字列に対する操作として行い、共通の履歴（⌘Z）に積む
 //   - 保存は読み込んだ版と比べて競合を検出し、未保存の編集はブラウザに下書きとして退避する
 import { createEditorRenderer } from './render-core.mjs';
+import { versionedSource } from '../../plugin.mjs';
 import { EditorView, basicSetup } from 'codemirror';
 import { EditorSelection, StateEffect, StateField, RangeSetBuilder } from '@codemirror/state';
 import { Decoration } from '@codemirror/view';
@@ -173,7 +174,7 @@ function render({ keepInspector = false, prepared = null } = {}) {
       tpl.innerHTML = raw;
       for (const img of state.figVersion ? tpl.content.querySelectorAll('img[src]') : []) {
         const src = img.getAttribute('src');
-        if (!/^(data:|https?:)/.test(src)) img.setAttribute('src', `${src}${src.includes('?') ? '&' : '?'}v=${state.figVersion}`);
+        if (!/^(data:|https?:)/.test(src)) img.setAttribute('src', versionedSource(src, state.figVersion));
       }
       value = tpl.content.firstElementChild.outerHTML;
     }
@@ -442,7 +443,7 @@ stage.addEventListener('mousedown', (e) => {
 });
 stage.addEventListener('dblclick', (e) => {
   const img = e.target.closest('img');
-  if (!img || !/\.svg(\?|$)/i.test(img.getAttribute('src') || '')) return;
+  if (!img || !/\.svg([?#]|$)/i.test(img.getAttribute('src') || '')) return;
   finishEdit(true);
   openSvgEditor({ src: img.getAttribute('src'), modal: $('#modal'), toast, onSaved: () => { state.figVersion = Date.now(); checkCache.clear(); render(); }, checkPage: () => state.stageCheck });
 });

@@ -1,4 +1,5 @@
 import { invoke } from '@tauri-apps/api/core';
+import { figureSource } from '../plugin.mjs';
 import { renderDocument } from './render.mjs';
 import { outlinePositions, wrapHtml } from '../../.check/native-templates.mjs';
 import { checkLayout, measureSvg, checkWriting, svgFindings } from '../shared/deck-check.mjs';
@@ -49,9 +50,10 @@ function mount(rendered) {
 }
 async function checkAll(input) {
   const issues=checkLayout({range:null}), writing=checkWriting(phrases);
-  const images=[...document.querySelectorAll('section img')].map(i=>i.getAttribute('src'));
+  const imagesByPage=[...document.querySelectorAll('section[id]')].map(s=>[...s.querySelectorAll('img')].map(i=>figureSource(i.getAttribute('src'))));
+  const images=imagesByPage.flat();
   const svgs=[...new Set(images.filter(s=>s.endsWith('.svg')))];
-  const pages=new Map(svgs.map(src=>[src,[...document.querySelectorAll('section[id]')].map((s,i)=>s.querySelector(`img[src="${CSS.escape(src)}"]`)?i+1:0).filter(Boolean)]));
+  const pages=new Map(svgs.map(src=>[src,imagesByPage.map((list,i)=>list.includes(src)?i+1:0).filter(Boolean)]));
   const count=document.querySelectorAll('section[id]').length;
   const svgIssues=[];
   document.querySelector('#render-style').textContent='body{margin:0}body>svg{display:block}';

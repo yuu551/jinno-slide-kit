@@ -4,8 +4,8 @@
 # ///
 """神野さん風の本文の図（SVG）を描く部品。Python の標準ライブラリだけで動く。
 
-色は Petrol で指定する。`slides figs <slides.md>` が Paper 用の色を図に足すので、
-原稿の `theme:` を切り替えるだけで両方のテーマに合う。AWS の公式アイコンは
+色は Petrol で指定する。`slides figs <slides.md>` が Paper・Black・White 用の色を図に足すので、
+原稿の `theme:` を切り替えるだけでどのテーマにも合う。AWS の公式アイコンは
 `slides icons fetch` で手元に取得したものを埋め込み、色も形も変えない。
 
     import sys
@@ -28,12 +28,12 @@ import os
 import re
 import unicodedata
 
-# ---- 色（Petrol）。Paper では slides figs が同じ役割の色に置き換える ----------------
+# ---- 色（Petrol）。ほかのテーマでは slides figs が同じ役割の色に置き換える ----------------
 INK, LINE, MUTED = '#232f3e', '#545b64', '#5f6b76'      # 文字・線・補足の文字
 RULE, QL, GRAY = '#c9d0d5', '#dde3e6', '#f5f5f5'        # 罫・区画の線・吹き出しと区画の地
 ACC, ACC_T, ACC_L, ACC_M = '#4a8399', '#2f6273', '#edf4f6', '#c9dde3'   # 主役の線・文字・淡い面・中間
-G, G_L, G_T = '#2e8b6f', '#e3f2ed', '#1f6b54'           # Agent・通す・成功（両テーマ共通）
-O, O_L, O_T = '#c2703d', '#f8ebe2', '#9a5428'           # 止める・注意・失敗（両テーマ共通）
+G, G_L, G_T = '#2e8b6f', '#e3f2ed', '#1f6b54'           # Agent・通す・成功（白地のテーマで共通）
+O, O_L, O_T = '#c2703d', '#f8ebe2', '#9a5428'           # 止める・注意・失敗（白地のテーマで共通）
 P, P_L, P_T = '#6f5ba6', '#ece8f4', '#54448a'           # 外部のサービスを描き分けるときだけ
 CODE_BG, CODE_FG, CODE_DIM, CODE_HL = '#1f2733', '#e6edf3', '#9aa6b0', '#2d3b4c'
 FONT = 'Noto Sans JP, Hiragino Sans, sans-serif'
@@ -71,6 +71,16 @@ SHAPES = {
     'refund': '<circle cx="45" cy="46" r="23"/><path d="M18 27H8V17M9 27C17 8 48 5 65 20"/><path d="M38 33L45 43L52 33M45 43V59M36 44H54M36 51H54"/>',
     'device': '<rect x="10" y="22" width="58" height="46" rx="6"/><rect x="27" y="34" width="24" height="22" rx="2"/><path d="M33 34V28M45 34V28M33 62V56M45 62V56M21 41H27M21 49H27M51 41H57M51 49H57M56 22V10"/><circle cx="56" cy="7" r="3"/>',
     'globe': '<circle cx="39" cy="39" r="32"/><ellipse cx="39" cy="39" rx="14" ry="32"/><path d="M7 39H71M12 23H66M12 55H66"/>',
+    # 部品や作業を描き分ける形。製品のロゴの代わりには使わない
+    'chip': '<rect x="17" y="17" width="44" height="44" rx="6"/><rect x="29" y="29" width="20" height="20" rx="3"/><path d="M28 17V5M39 17V5M50 17V5M28 73V61M39 73V61M50 73V61M17 28H5M17 39H5M17 50H5M73 28H61M73 39H61M73 50H61"/>',
+    'box': '<path d="M39 5L70 21V57L39 74L8 57V21Z"/><path d="M8 21L39 38L70 21M39 38V74M23 13L54 29" fill="none"/>',
+    'folder': '<path d="M6 66V14H30L38 24H72V66Z"/><path d="M20 38H58M20 51H46" fill="none"/>',
+    'checklist': '<rect x="10" y="10" width="58" height="63" rx="5"/><path d="M28 4H50V16H28Z"/><path d="M21 32L27 38L37 27M46 33H58M21 54L27 60L37 49M46 55H58" fill="none"/>',
+    'branch': '<path d="M22 39H34M34 39C46 39 44 15 56 15M34 39C46 39 44 63 56 63" fill="none"/><circle cx="14" cy="39" r="8"/><circle cx="64" cy="15" r="8"/><circle cx="64" cy="63" r="8"/>',
+    'flask': '<path d="M32 6V29L12 65Q9 73 18 73H60Q69 73 66 65L46 29V6Z"/><path d="M27 6H51M22 50H56" fill="none"/>',
+    'code': '<path d="M25 20L6 39L25 58M53 20L72 39L53 58M46 12L32 66" fill="none"/>',
+    'upload': '<path d="M39 54V8M22 24L39 7L56 24M8 48V70H70V48" fill="none"/>',
+    'laptop': '<rect x="13" y="12" width="52" height="38" rx="4"/><path d="M3 62H75L68 50H10Z"/>',
 }
 #: 線画の既定の色。Agent は緑、ほかは主役の色。比べる2者を色で分けたいときは tone で指定する
 KIND_TONE = {'agent': 'g'}
@@ -312,6 +322,17 @@ class Fig:
         if body:
             self.T(x + 18, y + 30 + z + bz * 1.5, body, bz, c=MUTED, lh=1.5)
 
+    def panel(self, x, y, w, h, title, body='', kind=None, tone='n', z=28, bz=24, mono=False, dash=False):
+        """見出しと値を左揃えで置き、右上に線画を添える枠。登壇で遠くから読ませる図の基本の箱。
+        body は渡す値・返る値・設定名（`\\n` で改行）。mono=True で値を等幅にする。"""
+        st, fl, tc = TONES[tone]
+        self.R(x, y, w, h, fl, st, 2 if tone != 'n' else 1.6, rx=6, dash=dash)
+        self.T(x + 20, y + 18 + z, title, z, b=True, c=tc)
+        if body:
+            self.T(x + 20, y + 30 + z + bz * 1.35, body, bz, c=INK, lh=1.42, mono=mono)
+        if kind:
+            self.icon(x + w - 42, y + 14, kind, size=48)
+
     def tag(self, x, y, s, tone='a', z=16, a='start'):
         """小さな札（「これまで」「例」など）。x, y は左上（a='end' なら右上）。"""
         st, fl, tc = TONES[tone]
@@ -366,6 +387,7 @@ class Fig:
         """暗い地のコード窓。lines は文字列のリスト。hl は強調する行の番号（0始まり）。"""
         top = 40 if title else 16
         h = top + len(lines) * z * lh + 16
+        self.parts.append('<g data-fixed-color="">')      # どのテーマでも暗い窓のまま
         self.R(x, y, w, h, CODE_BG, None, rx=8)
         if title:
             self.T(x + 18, y + 27, title, 16, c=CODE_DIM, mono=True)
@@ -374,6 +396,7 @@ class Fig:
             if i in hl:
                 self.R(x + 6, yy + 2, w - 12, z * lh, CODE_HL, None, rx=4)
             self.T(x + 18, yy + z * 1.1, s, z, c=CODE_FG, mono=True)
+        self.parts.append('</g>')
         return h
 
     # ---- 保存 --------------------------------------------------------------------
@@ -388,6 +411,38 @@ class Fig:
 
 
 # ---- よく使う組み合わせ ----------------------------------------------------------------
+def icon_file(path, kind, size=64):
+    """線画1つだけの SVG。Markdown の表の1列目や見出しに `![w:44](figs/i-user.svg)` で置く。"""
+    f = Fig(size, size)
+    del f.parts[1:]                                            # 地を塗らず、どの面の上にも置けるようにする
+    f.icon(size / 2, size * .06, kind, size=size * .88)
+    return f.save(path)
+
+
+def icon_column(path, items, w=380, h=480):
+    """章扉の右に置く、その章の主役の列（1〜4個）。items は (線画, 名前)。"""
+    f = Fig(w, h)
+    del f.parts[1:]
+    size, gap = (104, 150) if len(items) < 4 else (84, 116)
+    top = (h - gap * (len(items) - 1) - size) / 2
+    for i, (kind, name) in enumerate(items):
+        f.icon(size / 2 + 6, top + i * gap, kind, size=size)
+        f.T(size + 40, top + i * gap + size / 2 + 12, name, 34, b=True)
+    return f.save(path)
+
+
+def icon_row(path, items, w=1080, h=128):
+    """layout: talk の表紙と裏表紙に置く、扱う部品の列（5〜9個）。items は (線画, 名前)。"""
+    f = Fig(w, h)
+    del f.parts[1:]
+    size, step = 76, w / len(items)
+    for i, (kind, name) in enumerate(items):
+        cx = step * (i + .5)
+        f.icon(cx, 2, kind, size=size)
+        f.T(cx, h - 12, name, 26, 'middle', b=True)
+    return f.save(path)
+
+
 def facts(f, x, y, w, items, h=112, gap=18):
     """事実のタイル（提供状況・対象・料金など）を横に並べる。items は (見出し, 値, 補足)。"""
     n = len(items)

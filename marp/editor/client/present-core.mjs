@@ -4,7 +4,7 @@
 //   createSync() … BroadcastChannel で開いている画面どうしのページ・黒画面を合わせる
 //   bindKeys()   … PowerPoint / Keynote に合わせたキー操作（数字＋Enter のジャンプ込み）
 import { Marp } from '@marp-team/marp-core';
-import jinnoPlugin from '../../plugin.mjs';
+import jinnoPlugin, { versionedSource } from '../../plugin.mjs';
 import { guardIME } from './ime.mjs';
 import { deckInfo, loadDeck as loadDeckText, subscribeEvents, openPresentWindow, openPresenterWindow, inTauri, presentationFullscreen } from './backend.mjs';
 guardIME(); // 日本語の変換を確定する Enter を、アプリの操作として受け取らない
@@ -47,7 +47,7 @@ export async function loadDeck() {
     tpl.innerHTML = html;
     if (deck.figVersion) for (const img of tpl.content.querySelectorAll('img[src]')) {
       const s = img.getAttribute('src');
-      if (!/^(data:|https?:)/.test(s)) img.setAttribute('src', `${s}${s.includes('?') ? '&' : '?'}v=${deck.figVersion}`);
+      if (!/^(data:|https?:)/.test(s)) img.setAttribute('src', versionedSource(s, deck.figVersion));
     }
     deck.sections = [...tpl.content.querySelectorAll('div.marpit > section')].map((s) => s.outerHTML);
     deck.notes = deck.sections.map((_, i) => (comments?.[i] || []).map((c) => c.trim()).filter(Boolean).join('\n\n'));

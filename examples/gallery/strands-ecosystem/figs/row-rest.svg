@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="480" viewBox="0 0 380 480" role="img"><g transform="translate(4 36.0) scale(1.435897435897436)" fill="none" stroke="#232f3e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 7H54L65 18V71H14Z M54 7V18H65"/><path d="M24 29H28M35 29H55M24 41H28M35 41H55M24 53H28M35 53H49M24 62H28M35 62H55"/></g><text x="150" y="105.0" fill="#232f3e" font-family="Noto Sans JP, Hiragino Sans, sans-serif" font-size="38" font-weight="700" text-anchor="start" xml:space="preserve">SOP</text><g transform="translate(4 184.0) scale(1.435897435897436)" fill="none" stroke="#232f3e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 72V34L27 46V34L48 46V8H62L66 72Z"/><path d="M18 59H26M36 59H44"/></g><text x="150" y="253.0" fill="#232f3e" font-family="Noto Sans JP, Hiragino Sans, sans-serif" font-size="38" font-weight="700" text-anchor="start" xml:space="preserve">Factory</text><g transform="translate(4 332.0) scale(1.435897435897436)" fill="none" stroke="#232f3e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M27 6H51M32 6V29L12 65Q9 73 18 73H60Q69 73 66 65L46 29V6M22 50H56"/></g><text x="150" y="401.0" fill="#232f3e" font-family="Noto Sans JP, Hiragino Sans, sans-serif" font-size="38" font-weight="700" text-anchor="start" xml:space="preserve">Labs</text>
+<style data-jinno-palette="dark" media="(prefers-color-scheme: dark)">
+:root [fill="#232f3e" i]:not(svg svg, svg svg *, [data-fixed-color], [data-fixed-color] *) { fill: #342a3c }
+:root [stroke="#232f3e" i]:not(svg svg, svg svg *, [data-fixed-color], [data-fixed-color] *) { stroke: #342a3c }
+</style>
+
+<style id="jinno-black" data-jinno-palette="black">
+:root:has(#jinno-black:target) [fill="#232f3e" i]:not(svg svg, svg svg *, [data-fixed-color], [data-fixed-color] *) { fill: #ffffff }
+:root:has(#jinno-black:target) [stroke="#232f3e" i]:not(svg svg, svg svg *, [data-fixed-color], [data-fixed-color] *) { stroke: #ffffff }
+:root:has(#jinno-black:target) { fill: #ffffff }
+</style>
+
+<style id="jinno-white" data-jinno-palette="white">
+:root:has(#jinno-white:target) [fill="#232f3e" i]:not(svg svg, svg svg *, [data-fixed-color], [data-fixed-color] *) { fill: #000000 }
+:root:has(#jinno-white:target) [stroke="#232f3e" i]:not(svg svg, svg svg *, [data-fixed-color], [data-fixed-color] *) { stroke: #000000 }
+</style>
+</svg>

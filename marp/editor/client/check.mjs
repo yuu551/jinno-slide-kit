@@ -43,7 +43,7 @@ export function checkSection(sec, scale = 1) {
     }
   }
   for (const img of sec.querySelectorAll('img')) {
-    if (img.complete && img.naturalWidth === 0) { push('image-missing', 'error', `画像が読めない: ${img.getAttribute('src')}`, img); continue; }
+    if (img.complete && img.naturalWidth === 0) { push('image-missing', 'error', `画像が読めない: ${img.getAttribute('src').replace(/#jinno-\w+$/, '')}`, img); continue; }
     const want = parseFloat(img.style.height);
     const got = img.getBoundingClientRect().height / scale;
     if (img.complete && want && got < want - 1) push('image-shrunk', 'warn', `図が${Math.round(want)}→${Math.round(got)}pxに縮小（横幅の制約）`, img);

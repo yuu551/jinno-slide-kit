@@ -24,6 +24,15 @@ const PHOTOS = Symbol('photos');
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const isAgent = (name) => /agent|エージェント|ai|bot/i.test(name);
 
+// 白黒のテーマでは、図のURLに付けた印で SVG の中の配色を選ぶ（marp/scripts/figure_palette.py が埋め込む）
+const FIGURE_THEMES = ['black', 'white'];
+export const figureSource = (src) => String(src).replace(/#jinno-(?:black|white)$/, '');
+// 図の更新を知らせる ?v= を、# の前に入れる
+export const versionedSource = (src, version) => {
+  const [, base, hash] = String(src).match(/^([^#]*)(#.*)?$/s);
+  return `${base}${base.includes('?') ? '&' : '?'}v=${version}${hash || ''}`;
+};
+
 function parseList(v) {
   if (Array.isArray(v)) return v.map(String);
   return String(v).replace(/^\[|\]$/g, '').split(/[,、]/).map((s) => s.trim()).filter(Boolean);
@@ -53,11 +62,20 @@ export default function jinnoPlugin(md) {
 
   // ページごとの _class を保ちながら、原稿全体の組版を選ぶ。
   marp.customDirectives.global.layout = value =>
-    ['classic', 'stage'].includes(value) ? { layout: value } : {};
+    ['classic', 'stage', 'talk'].includes(value) ? { layout: value } : {};
   md.core.ruler.after('marpit_directives_apply', 'jinno_layout', state => {
     for (const token of state.tokens) {
       if (token.type === 'marpit_slide_open' && token.meta?.marpitDirectives.layout)
         token.attrJoin('class', token.meta.marpitDirectives.layout);
+    }
+  });
+
+  md.core.ruler.push('jinno_figure_palette', state => {
+    const theme = marp.lastGlobalDirectives?.theme;
+    if (state.inlineMode || !FIGURE_THEMES.includes(theme)) return;
+    for (const token of state.tokens) for (const image of token.children || []) {
+      const src = image.type === 'image' && image.attrGet('src');
+      if (src && /^(?!data:|https?:)[^#]*\.svg(?:\?[^#]*)?$/i.test(src)) image.attrSet('src', `${src}#jinno-${theme}`);
     }
   });
 
